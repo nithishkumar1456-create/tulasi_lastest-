@@ -5,19 +5,19 @@ const WHEN_HELP_ITEMS = [
     subtitle: '01 · PERSISTENT SYMPTOMS',
     title: 'The issue has persisted for a long time',
     desc: 'The issues that you are experiencing are not settling on their own and require immediate intervention.',
-    img: '/src/assets/images/calm_mind_sanctuary_1796811851537.jpg',
+    img: './src/assets/images/calm_mind_sanctuary_1796811851537.jpg',
   },
   {
     subtitle: '02 · WORK, STUDIES & RELATIONSHIPS',
     title: 'Daily life is affected',
     desc: 'Your work, studies and relationships are experiencing a downfall and becoming harder to manage.',
-    img: '/src/assets/images/online_video_consultation_1796811854352.jpg',
+    img: './src/assets/images/online_video_consultation_1796811854352.jpg',
   },
   {
     subtitle: '03 · TREATMENT REVIEW',
     title: 'Medication management is inadequate',
     desc: 'If you have moved to Bangalore and you feel like the sudden lifestyle is taking over your mental health and you feel that the current treatment is not up to the mark, medication management is necessary.',
-    img: '/src/assets/images/family_support_lounge_1796811852478.jpg',
+    img: './src/assets/images/family_support_lounge_1796811852478.jpg',
   },
 ];
 

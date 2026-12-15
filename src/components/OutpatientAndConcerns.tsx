@@ -17,8 +17,8 @@ const CARE_SERVICES = [
     eyebrow: '01 · JP NAGAR OPD',
     title: 'Private in-clinic care',
     subtitle: 'Monday to Saturday, 10:00 am to 5:00 pm at JP Nagar, opposite Clarence Public School',
-    thumb: '/assets/img/care-consultation.webp',
-    stageImg: '/assets/img/care-consultation.webp',
+    thumb: './assets/img/care-consultation.webp',
+    stageImg: './assets/img/care-consultation.webp',
     caption:
       'Private In-Clinic OPD — Detailed assessment, diagnosis, medication review, and follow-up in a private, confidential JP Nagar consultation room.',
   },
@@ -27,8 +27,8 @@ const CARE_SERVICES = [
     eyebrow: '02 · DIAGNOSTIC ROADMAP',
     title: 'Assessment, therapy & medication',
     subtitle: 'Basic progress plan leading to therapy, medication, or a mixture of both',
-    thumb: '/src/assets/images/clinic_consultation_room_1796811850845.jpg',
-    stageImg: '/src/assets/images/clinic_consultation_room_1796811850845.jpg',
+    thumb: './src/assets/images/clinic_consultation_room_1796811850845.jpg',
+    stageImg: './src/assets/images/clinic_consultation_room_1796811850845.jpg',
     caption:
       'Each care plan that we look into starts with a basic progress plan — assessment leading to therapy, medication, or a mixture of both.',
   },
@@ -37,8 +37,8 @@ const CARE_SERVICES = [
     eyebrow: '03 · FLEXIBLE FORMATS',
     title: 'Clinic or online consultations',
     subtitle: 'Choose what suits your schedule — ₹1,000 for a 20-minute consultation',
-    thumb: '/src/assets/images/online_video_consultation_1796811854352.jpg',
-    stageImg: '/src/assets/images/online_video_consultation_1796811854352.jpg',
+    thumb: './src/assets/images/online_video_consultation_1796811854352.jpg',
+    stageImg: './src/assets/images/online_video_consultation_1796811854352.jpg',
     caption:
       'Online Consultations Available — Choose the online consultation option in the booking form and our team will connect with you to schedule.',
   },
@@ -47,8 +47,8 @@ const CARE_SERVICES = [
     eyebrow: '04 · FAMILY & YOUTH CARE',
     title: 'All age groups & family concerns',
     subtitle: 'Adults, children, adolescents, pregnancy & postpartum mental health care',
-    thumb: '/src/assets/images/family_psychiatry_care_1797255094199.jpg',
-    stageImg: '/src/assets/images/family_psychiatry_care_1797255094199.jpg',
+    thumb: './src/assets/images/family_psychiatry_care_1797255094199.jpg',
+    stageImg: './src/assets/images/family_psychiatry_care_1797255094199.jpg',
     caption:
       'Comprehensive Family Psychiatry — Dr. Anu Yadav evaluates adults, children, adolescents (ADHD, autism, learning & exam stress), and perinatal concerns.',
   },

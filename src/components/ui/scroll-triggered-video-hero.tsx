@@ -39,7 +39,7 @@ const CHAPTERS: HeroChapter[] = [
     subtitle: 'Enhance your well-being with our psychiatrist in Bangalore',
     videoUrl:
       'https://cdn.21st.dev/assets/mirror/5d/5d00d3f51a1f753bb8f106955b9e116d86e82f34b173166ee79275ab10e670b1.mp4',
-    fallbackUrl: '/footer-background.mp4',
+    fallbackUrl: './footer-background.mp4',
     description:
       'Private, unhurried psychiatric consultations at JP Nagar 4th Phase or online. Dr. Anu Yadav evaluates adults, children, adolescents, and families—backed by Tulasi Healthcare’s 25+ years of clinical care.',
   },
@@ -51,7 +51,7 @@ const CHAPTERS: HeroChapter[] = [
     subtitle: 'Dr. Anu Yadav — Consultant Psychiatrist',
     videoUrl:
       'https://cdn.21st.dev/assets/mirror/13/130f3cb22e97770a1e0a2c66893bf5b63a1c21fd47598839a04d3af34c9da165.mp4',
-    fallbackUrl: '/footer-background.mp4',
+    fallbackUrl: './footer-background.mp4',
     description:
       'MBBS, MD Psychiatry with 9+ years of clinical experience. Provides thorough diagnostic evaluation, medication review, and long-term follow-up across all age groups and family concerns.',
   },
@@ -61,8 +61,8 @@ const CHAPTERS: HeroChapter[] = [
     label: 'OPD Timings',
     title: 'OPD Schedule',
     subtitle: 'OPD timings & direct booking in JP Nagar',
-    videoUrl: '/assets/aistudio/5203510-hd_1920_1080_30fps_bf52f02a.mp4',
-    fallbackUrl: '/footer-background.mp4',
+    videoUrl: './assets/aistudio/5203510-hd_1920_1080_30fps_bf52f02a.mp4',
+    fallbackUrl: './footer-background.mp4',
     description:
       'Visit us at 166, 4th Cross Road, opposite Clarence Public School, JP Nagar 4th Phase, or choose an online video slot. ₹1,000 for a 20-minute consultation.',
   },

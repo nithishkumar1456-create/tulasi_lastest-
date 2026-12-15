@@ -10,7 +10,7 @@ const GALLERY_ITEMS = [
     tag: 'Consultation Room',
     title: 'Private Consultation Room.',
     desc: 'Calm, sound-insulated room for detailed psychiatric assessments, diagnosis, and confidential follow-up with Dr. Anu Yadav.',
-    src: '/src/assets/images/tulasi_consultation_suite_1797325090003.jpg',
+    src: './src/assets/images/tulasi_consultation_suite_1797325090003.jpg',
   },
   {
     id: 'waiting-area',
@@ -18,7 +18,7 @@ const GALLERY_ITEMS = [
     tag: 'Waiting Area',
     title: 'Discreet Clinic Waiting Area.',
     desc: 'Quiet, private seating designed to protect comfort and confidentiality before your OPD slot.',
-    src: '/src/assets/images/jp_nagar_clinic_interior_1796811855443.jpg',
+    src: './src/assets/images/jp_nagar_clinic_interior_1796811855443.jpg',
   },
   {
     id: 'entrance',
@@ -26,7 +26,7 @@ const GALLERY_ITEMS = [
     tag: 'Clinic Entrance',
     title: 'JP Nagar 4th Phase Entrance.',
     desc: 'Located at 166, 4th Cross Road, opposite Clarence Public School, Dollar Layout, Bengaluru 560078.',
-    src: '/src/assets/images/family_support_lounge_1796811852478.jpg',
+    src: './src/assets/images/family_support_lounge_1796811852478.jpg',
   },
   {
     id: 'family-waiting',
@@ -34,7 +34,7 @@ const GALLERY_ITEMS = [
     tag: 'Patient Lounge',
     title: 'Family & Follow-Up Waiting Area.',
     desc: 'Welcoming space for accompanying parents, spouses, and family members during consultations.',
-    src: '/src/assets/images/calm_mind_sanctuary_1796811851537.jpg',
+    src: './src/assets/images/calm_mind_sanctuary_1796811851537.jpg',
   },
   {
     id: 'online-opd',
@@ -42,7 +42,7 @@ const GALLERY_ITEMS = [
     tag: 'Video OPD',
     title: 'Confidential Online Video Consultations.',
     desc: 'Structured tele-psychiatry appointments for patients across Bangalore and Karnataka unable to visit in person.',
-    src: '/src/assets/images/online_video_consultation_1796811854352.jpg',
+    src: './src/assets/images/online_video_consultation_1796811854352.jpg',
   },
   {
     id: 'family-care',
@@ -50,7 +50,7 @@ const GALLERY_ITEMS = [
     tag: 'Family Counselling',
     title: 'Family-Centred Care Sessions.',
     desc: 'Dedicated discussions supporting caregivers, adolescents, and long-term treatment alignment.',
-    src: '/src/assets/images/family_psychiatry_care_1797255094199.jpg',
+    src: './src/assets/images/family_psychiatry_care_1797255094199.jpg',
   },
   {
     id: 'jp-nagar',
@@ -58,7 +58,7 @@ const GALLERY_ITEMS = [
     tag: 'Bengaluru Clinic',
     title: 'Accessible JP Nagar 4th Phase Location.',
     desc: 'Easy approach from Bannerghatta Road, Jayanagar, and BTM Layout with calm residential surroundings.',
-    src: '/src/assets/images/bangalore_landmark_1796970767461.jpg',
+    src: './src/assets/images/bangalore_landmark_1796970767461.jpg',
   },
 ];
 
