@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { TopNav } from './components/TopNav';
 import { CoverBleedHero } from './components/CoverBleedHero';
+import { DoctorAndOpdSection } from './components/ui/scroll-triggered-video-hero';
 import { OutpatientAndConcerns } from './components/OutpatientAndConcerns';
 import { WhenHelpSection } from './components/WhenHelpSection';
 import {
@@ -41,6 +42,7 @@ export function App() {
 
       <main id="main-content">
         <CoverBleedHero />
+        <DoctorAndOpdSection />
         <OutpatientAndConcerns />
         <WhenHelpSection />
         <ComparisonSection />
@@ -56,25 +58,27 @@ export function App() {
         >
           <div className="container cta-final__inner">
             <div className="cta-final__copy">
-              <p
-                className="go-eyebrow go-eyebrow--light !text-[#C7DCFF]"
-                style={{ color: '#C7DCFF' }}
-              >
-                JP Nagar OPD &amp; Online
-              </p>
-              <h2
-                id="closing-cta-heading"
-                className="go-display-title cta-final__title !text-white"
-                style={{ color: '#FFFFFF' }}
-              >
-                Connect with a psychiatrist in JP Nagar
-              </h2>
-              <p
-                className="cta-final__text !text-[#E6EEF9]"
-                style={{ color: '#E6EEF9' }}
-              >
-                Clinic OPD, Monday to Saturday, 10 am to 5 pm. Online consultations also available.
-              </p>
+              <div className="cta-final__heading-group">
+                <p
+                  className="go-eyebrow go-eyebrow--light !text-[#C7DCFF]"
+                  style={{ color: '#C7DCFF', margin: 0 }}
+                >
+                  JP Nagar OPD &amp; Online
+                </p>
+                <h2
+                  id="closing-cta-heading"
+                  className="go-display-title cta-final__title !text-white"
+                  style={{ color: '#FFFFFF', margin: 0 }}
+                >
+                  Connect with a psychiatrist in JP Nagar
+                </h2>
+                <p
+                  className="cta-final__text !text-[#E6EEF9]"
+                  style={{ color: '#E6EEF9', margin: 0 }}
+                >
+                  Clinic OPD, Monday to Saturday, 10 am to 5 pm. Online consultations also available.
+                </p>
+              </div>
               <div className="cta-final__actions">
                 <a
                   href="#callback-form"

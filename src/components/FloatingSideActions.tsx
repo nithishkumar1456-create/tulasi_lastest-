@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { PhoneCall, MessageCircle, MapPin, Wind, X, CheckCircle2 } from 'lucide-react';
+import { Wind, X, CheckCircle2 } from 'lucide-react';
 
 const WHATSAPP_URL =
   'https://wa.me/918800000255?text=Hi%2C%20I%20would%20like%20to%20book%20a%20psychiatry%20OPD%20appointment%20in%20Bangalore.';
@@ -125,7 +125,7 @@ export function FloatingSideActions() {
         aria-label="Quick actions"
         className="quick-dock fixed right-4 bottom-20 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-40"
       >
-        {/* 1. Request Call Back */}
+        {/* 1. Request Call Back (Apple Phone icon) */}
         <div className="quick-dock__slot group relative flex items-center justify-end">
           <span className="quick-dock__tooltip pointer-events-none hidden md:flex items-center gap-1.5">
             <span>Request Call Back</span>
@@ -137,11 +137,18 @@ export function FloatingSideActions() {
             title="Request Call Back"
             className="quick-dock__btn quick-dock__btn--call"
           >
-            <PhoneCall className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+            <svg
+              viewBox="0 0 24 24"
+              className="h-[22px] w-[22px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
+            </svg>
           </button>
         </div>
 
-        {/* 2. WhatsApp */}
+        {/* 2. WhatsApp (Official WhatsApp emblem) */}
         <div className="quick-dock__slot group relative flex items-center justify-end">
           <span className="quick-dock__tooltip pointer-events-none hidden md:flex items-center gap-1.5">
             <span>WhatsApp Clinic</span>
@@ -156,11 +163,18 @@ export function FloatingSideActions() {
             title="WhatsApp"
             className="quick-dock__btn quick-dock__btn--wa"
           >
-            <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+            <svg
+              viewBox="0 0 32 32"
+              className="h-[24px] w-[24px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.16)]"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M16.01 4.5C9.68 4.5 4.53 9.63 4.53 15.95c0 2.02.53 3.99 1.54 5.73L4.43 27.6l6.08-1.59a11.45 11.45 0 0 0 5.5 1.4h.01c6.32 0 11.47-5.13 11.47-11.45 0-3.06-1.19-5.93-3.36-8.1A11.39 11.39 0 0 0 16.01 4.5Zm0 20.97h-.01a9.5 9.5 0 0 1-4.85-1.33l-.35-.21-3.61.95.96-3.51-.23-.36a9.48 9.48 0 0 1-1.45-5.06c0-5.25 4.28-9.52 9.54-9.52 2.55 0 4.94.99 6.74 2.79a9.46 9.46 0 0 1 2.79 6.73c0 5.25-4.28 9.52-9.53 9.52Zm5.23-7.14c-.29-.14-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.29-.74.93-.9 1.12-.17.19-.33.22-.62.07-.29-.14-1.21-.45-2.3-1.42-.85-.76-1.43-1.7-1.6-1.98-.17-.29-.02-.44.13-.59.13-.13.29-.33.43-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.55-.88-2.12-.23-.56-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43s1.03 2.82 1.17 3.01c.14.19 2.02 3.09 4.9 4.33.68.3 1.22.47 1.63.61.69.22 1.31.19 1.81.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33Z" />
+            </svg>
           </a>
         </div>
 
-        {/* 3. Directions / Map */}
+        {/* 3. Directions / Map (Apple Maps palette icon) */}
         <div className="quick-dock__slot group relative flex items-center justify-end">
           <span className="quick-dock__tooltip pointer-events-none hidden md:flex items-center gap-1.5">
             <span>Directions · JP Nagar</span>
@@ -173,7 +187,35 @@ export function FloatingSideActions() {
             title="Directions / Map"
             className="quick-dock__btn quick-dock__btn--map"
           >
-            <MapPin className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+            <svg
+              viewBox="0 0 42 42"
+              className="h-full w-full"
+              aria-hidden="true"
+            >
+              {/* Crisp Apple Maps tile background */}
+              <rect width="42" height="42" fill="#F5F3EE" />
+              {/* Mint green park zone */}
+              <path d="M0 0h22v19L11 26H0V0Z" fill="#5CE07B" />
+              {/* Soft blue water strip */}
+              <path d="M24 0h18v13H24V0Z" fill="#5AC8FA" />
+              {/* Warm amber main road */}
+              <path d="M0 24 L26 0 L33 0 L0 31 Z" fill="#FFD452" />
+              {/* Crisp white cross streets */}
+              <path d="M13 0 L31 42" stroke="#FFFFFF" strokeWidth="4.2" />
+              <path d="M0 29 L42 15" stroke="#FFFFFF" strokeWidth="4" />
+              {/* Subtle red location pin dot */}
+              <circle cx="32" cy="9" r="3.4" fill="#FF3B30" stroke="#FFFFFF" strokeWidth="1.2" />
+              {/* Apple Blue circular turn-right navigation badge */}
+              <circle cx="24" cy="25" r="10.5" fill="#007AFF" stroke="#FFFFFF" strokeWidth="1.8" />
+              <path
+                d="M20.5 29v-4.2a2.2 2.2 0 0 1 2.2-2.2h4.6m0 0-2.4-2.4m2.4 2.4-2.4 2.4"
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </a>
         </div>
 

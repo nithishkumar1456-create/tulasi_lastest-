@@ -5,7 +5,6 @@ const NAV_LINKS = [
   { href: '#doctor-heading', label: 'Dr. Anu Yadav' },
   { href: '#conditions', label: 'Concerns' },
   { href: '#opd-steps-root', label: 'OPD Visit' },
-  { href: '#location', label: 'Location' },
   { href: '#faq-root', label: 'FAQ' },
 ];
 

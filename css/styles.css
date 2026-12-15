@@ -5848,10 +5848,24 @@ p,
 }
 
 /* 6I. Recognition Awards — Slow Seamless Horizontal Flow (#recognition) */
+#recognition.go-awards {
+  padding-block: clamp(32px, 3.5vw, 48px);
+}
+
+#recognition .go-awards__head {
+  gap: 4px;
+  margin-bottom: clamp(16px, 2vw, 22px);
+}
+
+#recognition .go-awards__head .go-eyebrow,
+#recognition .go-awards__head .go-display-title {
+  margin: 0;
+}
+
 #recognition .go-awards__grid {
   display: block;
   overflow: hidden;
-  padding-block: 6px;
+  padding-block: 4px;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -5884,15 +5898,15 @@ p,
 #recognition .go-awards__group {
   display: flex;
   flex-shrink: 0;
-  gap: 20px;
-  padding-right: 20px;
+  gap: 16px;
+  padding-right: 16px;
 }
 
 #recognition .go-award-card {
   flex: 0 0 250px;
   width: 250px;
-  padding: 16px 16px 18px;
-  gap: 7px;
+  padding: 14px 14px 16px;
+  gap: 5px;
 }
 
 #recognition .go-award-card__media {
@@ -5902,7 +5916,7 @@ p,
   padding: 8px;
   border-radius: 13px;
   background-color: rgba(255, 255, 255, 0.96);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 #recognition .go-award-card__media img {
@@ -6189,7 +6203,50 @@ p,
   color: var(--muted);
 }
 
-/* 6K. Pushpin Tear Footer — Seamless Royal-Navy Blend & Base Cascade Guard */
+/* 6K. Closing CTA Band & Compact Royal-Navy Footer */
+main#main-content > section.cta-final {
+  padding-block: clamp(32px, 3.8vw, 48px);
+}
+
+main#main-content > section.cta-final .cta-final__copy {
+  gap: 18px;
+}
+
+main#main-content > section.cta-final .cta-final__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+main#main-content > section.cta-final .cta-final__actions {
+  margin-top: 0;
+}
+
+@media (min-width: 1024px) {
+  main#main-content > section.cta-final .cta-final__copy {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    width: 100%;
+  }
+
+  main#main-content > section.cta-final .cta-final__heading-group {
+    max-width: 500px;
+  }
+
+  main#main-content > section.cta-final .cta-final__actions {
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+
+  main#main-content > section.cta-final .cta-final__actions .btn {
+    min-width: auto;
+    white-space: nowrap;
+  }
+}
+
 #site-footer-root {
   background-color: #16337A;
 }
@@ -7166,13 +7223,33 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
 }
 
-/* Scroll-Triggered Cinematic Hero (#crowd-hero-root) — preserve site Inter font style & contrast */
-#crowd-hero-root .hero-scroll-root {
+#conditions .concerns-grid__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #142D6B;
+}
+
+#conditions .concerns-grid__desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.84375rem;
+  font-weight: 400;
+  line-height: 1.58;
+  color: #475569;
+}
+
+/* Scroll-Triggered Cinematic Hero (#crowd-hero-root) & Next Doctor/OPD Section (#doctor-opd-section) */
+#crowd-hero-root .hero-scroll-root,
+#doctor-opd-section .hero-scroll-root {
   font-family: var(--font-body);
   color: #FFFFFF;
 }
 
-#crowd-hero-root .hero-scroll__h1 {
+#crowd-hero-root .hero-scroll__h1,
+#doctor-opd-section .hero-scroll__h1 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4.2vw, 3.35rem);
@@ -7182,7 +7259,8 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   color: #FFFFFF;
 }
 
-#crowd-hero-root .hero-scroll__h2 {
+#crowd-hero-root .hero-scroll__h2,
+#doctor-opd-section .hero-scroll__h2 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(1.75rem, 3.6vw, 2.85rem);
@@ -7192,7 +7270,8 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   color: #FFFFFF;
 }
 
-#crowd-hero-root .hero-scroll__desc {
+#crowd-hero-root .hero-scroll__desc,
+#doctor-opd-section .hero-scroll__desc {
   margin: 0;
   font-family: var(--font-body);
   font-size: clamp(0.96875rem, 1.25vw, 1.0625rem);
@@ -7201,7 +7280,8 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   color: #E6EEF9;
 }
 
-#crowd-hero-root .hero-scroll__metric-val {
+#crowd-hero-root .hero-scroll__metric-val,
+#doctor-opd-section .hero-scroll__metric-val {
   margin: 0;
   font-family: var(--font-body);
   font-size: 0.96875rem;
@@ -7210,7 +7290,8 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   color: #FFFFFF;
 }
 
-#crowd-hero-root .hero-scroll__metric-lbl {
+#crowd-hero-root .hero-scroll__metric-lbl,
+#doctor-opd-section .hero-scroll__metric-lbl {
   margin: 2px 0 0;
   font-family: var(--font-body);
   font-size: 0.78rem;
@@ -7219,7 +7300,8 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   color: #C7DCFF;
 }
 
-#crowd-hero-root .hero-scroll__btn {
+#crowd-hero-root .hero-scroll__btn,
+#doctor-opd-section .hero-scroll__btn {
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
@@ -7227,27 +7309,32 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   color: #FFFFFF;
 }
 
-#crowd-hero-root .hero-scroll__btn--white {
+#crowd-hero-root .hero-scroll__btn--white,
+#doctor-opd-section .hero-scroll__btn--white {
   background-color: #FFFFFF;
   color: #142D6B;
 }
 
-#crowd-hero-root .hero-scroll__btn--white:hover {
+#crowd-hero-root .hero-scroll__btn--white:hover,
+#doctor-opd-section .hero-scroll__btn--white:hover {
   background-color: #E6EEF9;
   color: #142D6B;
 }
 
-#crowd-hero-root .hero-scroll__btn--wa {
+#crowd-hero-root .hero-scroll__btn--wa,
+#doctor-opd-section .hero-scroll__btn--wa {
   background-color: #16845B;
   color: #FFFFFF;
 }
 
-#crowd-hero-root .hero-scroll__btn--wa:hover {
+#crowd-hero-root .hero-scroll__btn--wa:hover,
+#doctor-opd-section .hero-scroll__btn--wa:hover {
   background-color: #126B4A;
   color: #FFFFFF;
 }
 
-#crowd-hero-root .hero-scroll__doctor-media img {
+#crowd-hero-root .hero-scroll__doctor-media img,
+#doctor-opd-section .hero-scroll__doctor-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -7287,22 +7374,20 @@ main#main-content > #faq-root.go-faq--faq3 > * {
   width: 42px;
   height: 42px;
   border-radius: 12px;
+  overflow: hidden;
   cursor: pointer;
   text-decoration: none;
   color: #FFFFFF;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
 }
 
 #quick-actions-rail .quick-dock__btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.07);
   color: #FFFFFF;
+  filter: brightness(1.04);
 }
 
 #quick-actions-rail .quick-dock__btn:focus-visible {
@@ -7311,52 +7396,63 @@ main#main-content > #faq-root.go-faq--faq3 > * {
 }
 
 #quick-actions-rail .quick-dock__btn--call {
-  background: rgba(28, 60, 140, 0.58);
+  background: linear-gradient(180deg, #65F27B 0%, #28CD41 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(36, 184, 65, 0.32);
 }
 
 #quick-actions-rail .quick-dock__btn--call:hover {
-  background: rgba(28, 60, 140, 0.88);
-  border-color: rgba(255, 255, 255, 0.42);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 6px 16px rgba(15, 32, 74, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 18px rgba(36, 184, 65, 0.45);
 }
 
 #quick-actions-rail .quick-dock__btn--wa {
-  background: rgba(22, 132, 91, 0.48);
+  background: linear-gradient(180deg, #5EF375 0%, #25D366 65%, #1DB954 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(167, 243, 208, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(37, 211, 102, 0.32);
 }
 
 #quick-actions-rail .quick-dock__btn--wa:hover {
-  background: rgba(22, 132, 91, 0.88);
-  border-color: rgba(167, 243, 208, 0.65);
-  box-shadow: 0 6px 16px rgba(22, 132, 91, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 18px rgba(37, 211, 102, 0.45);
 }
 
 #quick-actions-rail .quick-dock__btn--map {
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #F5F3EE;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 12px rgba(10, 22, 54, 0.24);
 }
 
 #quick-actions-rail .quick-dock__btn--map:hover {
-  background: rgba(255, 255, 255, 0.28);
-  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 18px rgba(0, 122, 255, 0.35);
 }
 
 #quick-actions-rail .quick-dock__btn--breathe {
-  background: rgba(147, 197, 253, 0.2);
+  background: linear-gradient(180deg, #5AC8FA 0%, #007AFF 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(191, 219, 254, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(0, 122, 255, 0.3);
 }
 
 #quick-actions-rail .quick-dock__btn--breathe:hover {
-  background: rgba(147, 197, 253, 0.36);
-  border-color: rgba(219, 234, 254, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 18px rgba(0, 122, 255, 0.44);
 }
 
 #quick-actions-rail .quick-dock__dot {
@@ -7757,14 +7853,10 @@ body {
     font-size: 0.9125rem;
   }
 
-  /* Ensure Pushpin Tear Footer stays readable & clear of the fixed bottom sticky-bar */
+  /* Keep footer clear of the fixed bottom sticky-bar on mobile */
   #site-footer-root {
     padding-bottom: calc(74px + env(safe-area-inset-bottom));
-    background-color: #F6F8FC;
-  }
-
-  #site-footer-root .tpf {
-    min-height: 600px;
+    background-color: #16337A;
   }
 }
 

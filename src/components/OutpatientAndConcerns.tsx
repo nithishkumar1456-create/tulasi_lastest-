@@ -14,43 +14,43 @@ import {
 const CARE_SERVICES = [
   {
     id: 'in-clinic',
-    eyebrow: '01 · JP NAGAR OPD',
-    title: 'Private in-clinic care',
-    subtitle: 'Monday to Saturday, 10:00 am to 5:00 pm at JP Nagar, opposite Clarence Public School',
-    thumb: './assets/img/care-consultation.webp',
-    stageImg: './assets/img/care-consultation.webp',
+    eyebrow: 'STEP 1',
+    title: 'Book your slot',
+    subtitle: 'You can connect with us through call, WhatsApp message or fill the form given below.',
+    thumb: './src/assets/images/jp_nagar_clinic_interior_1796811855443.jpg',
+    stageImg: './src/assets/images/jp_nagar_clinic_interior_1796811855443.jpg',
     caption:
-      'Private In-Clinic OPD — Detailed assessment, diagnosis, medication review, and follow-up in a private, confidential JP Nagar consultation room.',
+      'Step 1 — Book your slot: You can connect with us through call, WhatsApp message or fill the form given below.',
   },
   {
     id: 'assessment',
-    eyebrow: '02 · DIAGNOSTIC ROADMAP',
-    title: 'Assessment, therapy & medication',
-    subtitle: 'Basic progress plan leading to therapy, medication, or a mixture of both',
+    eyebrow: 'STEP 2',
+    title: 'Meet the expert',
+    subtitle: 'Connect with our experts and discuss your issues and concerns through a proper detailed history in a private setting.',
     thumb: './src/assets/images/clinic_consultation_room_1796811850845.jpg',
     stageImg: './src/assets/images/clinic_consultation_room_1796811850845.jpg',
     caption:
-      'Each care plan that we look into starts with a basic progress plan — assessment leading to therapy, medication, or a mixture of both.',
+      'Step 2 — Meet the expert: Connect with our experts and discuss your issues and concerns through a proper detailed history in a private setting.',
   },
   {
     id: 'online',
-    eyebrow: '03 · FLEXIBLE FORMATS',
-    title: 'Clinic or online consultations',
-    subtitle: 'Choose what suits your schedule — ₹1,000 for a 20-minute consultation',
-    thumb: './src/assets/images/online_video_consultation_1796811854352.jpg',
-    stageImg: './src/assets/images/online_video_consultation_1796811854352.jpg',
+    eyebrow: 'STEP 3',
+    title: 'Build a care plan',
+    subtitle: 'Understand your options, how you will experience the treatment and build an agreeable personalised plan for your concerns.',
+    thumb: './src/assets/images/tulasi_consultation_suite_1797325090003.jpg',
+    stageImg: './src/assets/images/tulasi_consultation_suite_1797325090003.jpg',
     caption:
-      'Online Consultations Available — Choose the online consultation option in the booking form and our team will connect with you to schedule.',
+      'Step 3 — Build a care plan: Understand your options, how you will experience the treatment and build an agreeable personalised plan for your concerns.',
   },
   {
     id: 'family',
-    eyebrow: '04 · FAMILY & YOUTH CARE',
-    title: 'All age groups & family concerns',
-    subtitle: 'Adults, children, adolescents, pregnancy & postpartum mental health care',
-    thumb: './src/assets/images/family_psychiatry_care_1797255094199.jpg',
-    stageImg: './src/assets/images/family_psychiatry_care_1797255094199.jpg',
+    eyebrow: 'STEP 4',
+    title: 'Follow up',
+    subtitle: 'Our team reviews progress with you and adjust the plan according to the progress and your goals.',
+    thumb: './src/assets/images/family_support_lounge_1796811852478.jpg',
+    stageImg: './src/assets/images/family_support_lounge_1796811852478.jpg',
     caption:
-      'Comprehensive Family Psychiatry — Dr. Anu Yadav evaluates adults, children, adolescents (ADHD, autism, learning & exam stress), and perinatal concerns.',
+      'Step 4 — Follow up: Our team reviews progress with you and adjust the plan according to the progress and your goals.',
   },
 ];
 
@@ -105,7 +105,7 @@ const CONCERNS = [
     dept: 'Psychotic Disorders',
     title: 'Psychosis and schizophrenia',
     pathway: 'Specialist Diagnosis + Continuity Care',
-    desc: 'When a person experiences unusual thoughts and beliefs, experiences perceptions which don’t exist like hearing voices, and confused thinking — it can indicate psychosis and schizophrenia. Connecting with psychiatrist doctors can help you understand the situation correctly.',
+    desc: 'When a person experiences unusual thoughts and beliefs, experiences perceptions which don’t exist like hearing voices, and confused thinking- it can indicate psychosis and schizophrenia. Connecting with psychiatrist doctors can help you understand the situation correctly.',
     bg: 'linear-gradient(155deg, #183680 0%, #0D1E4D 100%)',
     Icon: Brain,
   },
@@ -114,7 +114,7 @@ const CONCERNS = [
     dept: 'Youth Psychiatry OPD',
     title: 'Child and adolescent',
     pathway: 'In-Person Assessment + Family Guidance',
-    desc: 'Child and adolescent issues include ADHD, autism, behaviour, learning, and exam related problems. To resolve these, you can consult our specialist child psychiatrist in JP Nagar.',
+    desc: 'Child and adolescent issues include ADHD, autism, behaviour, learning, and exam related problems. To resolve these, you can search for a child psychiatrist near me.',
     bg: 'linear-gradient(155deg, #254DA8 0%, #142C6E 100%)',
     Icon: Baby,
   },
@@ -140,7 +140,7 @@ export function OutpatientAndConcerns() {
         <div className="go-services__head">
           <p className="go-eyebrow">Outpatient Psychiatric Care</p>
           <h2 id="outpatient-heading" className="go-display-title">
-            Private, structured psychiatry care — in clinic or online
+            Your OPD visit- what to expect?
           </h2>
         </div>
 
@@ -221,25 +221,25 @@ export function OutpatientAndConcerns() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CONCERNS.map((item) => {
               const Icon = item.Icon;
               return (
                 <div
                   key={item.code}
-                  className="flex flex-col gap-2.5 rounded-2xl border border-[#E2E8F0] bg-[#F6F8FC] p-4 transition hover:border-[#142D6B]/30 hover:bg-white hover:shadow-sm sm:p-5"
+                  className="concerns-grid__card flex flex-col gap-2.5 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_2px_12px_rgba(20,45,107,0.04)] transition hover:border-[#142D6B]/30 hover:shadow-md"
                 >
                   <span
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-[#142D6B]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-[#142D6B]"
                     aria-hidden="true"
                   >
                     <Icon className="h-4 w-4" />
                   </span>
-                  <h3 className="text-[15px] font-semibold leading-snug text-[#142D6B] sm:text-base">
+                  <h3 className="concerns-grid__title text-[#142D6B]">
                     {item.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#475569] sm:text-[13px]">
-                    {item.pathway}
+                  <p className="concerns-grid__desc text-[#475569]">
+                    {item.desc}
                   </p>
                 </div>
               );
