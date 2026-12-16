@@ -84,7 +84,7 @@ const FAQTabs: React.FC<FAQTabsProps> = ({ categories, selected, setSelected }) 
   <div
     role="tablist"
     aria-label="FAQ categories"
-    className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+    className="relative z-10 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2 sm:gap-3"
   >
     {Object.entries(categories).map(([key, label]) => {
       const isSelected = selected === key;
@@ -97,7 +97,7 @@ const FAQTabs: React.FC<FAQTabsProps> = ({ categories, selected, setSelected }) 
           data-selected={isSelected ? 'true' : 'false'}
           onClick={() => setSelected(key)}
           className={cn(
-            'faq-tabs__tab relative cursor-pointer overflow-hidden whitespace-nowrap rounded-lg border px-4 py-2.5 text-[14px] font-semibold leading-none transition-colors duration-300',
+            'faq-tabs__tab relative cursor-pointer overflow-hidden rounded-lg border px-2.5 sm:px-4 py-2.5 text-xs sm:text-[14px] font-semibold leading-tight sm:leading-none text-center sm:whitespace-nowrap transition-colors duration-300',
             isSelected
               ? 'border-[#1C3C8C] text-white'
               : 'border-[#D8E1EE] bg-[#F6F8FC] text-[#52607A] hover:border-[#1C3C8C]/40 hover:text-[#142D6B]'
