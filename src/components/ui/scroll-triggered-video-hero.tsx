@@ -65,41 +65,65 @@ const HERO_HIGHLIGHTS = [
   { value: 'Clinic or Online', label: 'Private & confidential care' },
 ];
 
-const SPECIALISATION_PILLS = [
-  {
-    label: 'Anxiety',
-    className: 'bg-[#EEF4FF] border-[#D6E4FF] text-[#1D4ED8]',
-  },
-  {
-    label: 'OCD',
-    className: 'bg-[#F5F0FF] border-[#E4D9FF] text-[#6D28D9]',
-  },
-  {
-    label: 'Phobias',
-    className: 'bg-[#ECFDF5] border-[#C6F6D5] text-[#15803D]',
-  },
-  {
-    label: 'Psychotic Disorders',
-    className: 'bg-[#FFF7ED] border-[#FED7AA] text-[#C2410C]',
-  },
-  {
-    label: 'ADHD',
-    className: 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]',
-  },
-  {
-    label: 'Autism Spectrum Disorder',
-    className: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0F766E]',
-  },
-];
+interface DoctorProfile {
+  id: string;
+  eyebrow: string;
+  name: string;
+  role: string;
+  credentials: string;
+  image?: string;
+  imageAlt: string;
+  initials: string;
+  pills: { label: string; className: string }[];
+  schedules: { days: string; hours: string }[];
+  ctaLabel: string;
+}
 
-const OPD_SCHEDULE = [
+const DOCTORS: DoctorProfile[] = [
   {
-    days: 'Monday, Wednesday & Friday',
-    hours: '3:00 PM – 7:00 PM',
+    id: 'dr-anu-yadav',
+    eyebrow: 'Your psychiatrist at the Bangalore OPD',
+    name: 'Dr. Anu Yadav',
+    role: 'Consultant Psychiatrist · 9+ years of experience',
+    credentials: 'MBBS, MD Psychiatry',
+    image: './assets/aistudio/dr-anu_4e8b1617.jpg',
+    imageAlt: 'Dr. Anu Yadav, Consultant Psychiatrist at Tulasi Healthcare Bangalore',
+    initials: 'AY',
+    pills: [
+      { label: 'Anxiety', className: 'bg-[#EEF4FF] border-[#D6E4FF] text-[#1D4ED8]' },
+      { label: 'OCD', className: 'bg-[#F5F0FF] border-[#E4D9FF] text-[#6D28D9]' },
+      { label: 'Phobias', className: 'bg-[#ECFDF5] border-[#C6F6D5] text-[#15803D]' },
+      { label: 'Psychotic Disorders', className: 'bg-[#FFF7ED] border-[#FED7AA] text-[#C2410C]' },
+      { label: 'ADHD', className: 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]' },
+      { label: 'Autism Spectrum Disorder', className: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0F766E]' },
+    ],
+    schedules: [
+      { days: 'Monday, Wednesday & Friday', hours: '3:00 PM – 7:00 PM' },
+      { days: 'Tuesday, Thursday & Saturday', hours: '11:00 AM – 2:00 PM' },
+    ],
+    ctaLabel: 'Book with Dr. Anu Yadav',
   },
   {
-    days: 'Tuesday, Thursday & Saturday',
-    hours: '11:00 AM – 2:00 PM',
+    id: 'dr-chaitanya',
+    eyebrow: 'Online & Kannada-speaking Psychiatrist',
+    name: 'Dr. Chaitanya',
+    role: 'Consultant Psychiatrist · Speaks Kannada & English',
+    credentials: 'MBBS, MD Psychiatry · Online Video & Clinic OPD',
+    imageAlt: 'Dr. Chaitanya, Consultant Psychiatrist at Tulasi Healthcare Bangalore',
+    initials: 'DC',
+    pills: [
+      { label: 'Kannada Consultations', className: 'bg-[#EEF4FF] border-[#D6E4FF] text-[#1D4ED8]' },
+      { label: 'Online Video OPD', className: 'bg-[#ECFDF5] border-[#C6F6D5] text-[#15803D]' },
+      { label: 'Depression & Mood', className: 'bg-[#F5F0FF] border-[#E4D9FF] text-[#6D28D9]' },
+      { label: 'Anxiety & Stress', className: 'bg-[#FFF7ED] border-[#FED7AA] text-[#C2410C]' },
+      { label: 'Sleep Disorders', className: 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]' },
+      { label: 'Adult Psychiatry', className: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0F766E]' },
+    ],
+    schedules: [
+      { days: 'Online Video OPD', hours: 'Mon – Sat · By Appointment' },
+      { days: 'Languages Spoken', hours: 'Kannada, English & Hindi' },
+    ],
+    ctaLabel: 'Book with Dr. Chaitanya',
   },
 ];
 
@@ -347,88 +371,107 @@ export function DoctorAndOpdSection() {
       {/* Anchor for any OPD timings links */}
       <div id="opd-timings" className="sr-only" aria-hidden="true" />
 
-      {/* Main Doctor Profile & OPD Schedule */}
-      <div className="container max-w-[1180px] py-14 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Doctor Portrait Photo */}
-          <div className="lg:col-span-4 flex justify-center lg:justify-start">
-            <div className="w-full max-w-[360px] overflow-hidden rounded-2xl shadow-[0_20px_50px_-12px_rgba(20,45,107,0.22)] bg-white">
-              <img
-                src="./assets/aistudio/dr-anu_4e8b1617.jpg"
-                alt="Dr. Anu Yadav, Consultant Psychiatrist at Tulasi Healthcare Bangalore"
-                className="w-full aspect-square object-cover object-top block"
-                loading="eager"
-              />
-            </div>
-          </div>
-
-          {/* Right Column: Doctor Details, Specialisations, Timings & CTA */}
-          <div className="lg:col-span-8 flex flex-col items-start">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
-              Your psychiatrist at the Bangalore OPD
-            </p>
-
-            <h2
-              id="doctor-showcase-title"
-              className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
-            >
-              Dr. Anu Yadav
-            </h2>
-
-            <p className="mt-2 text-base sm:text-[17px] font-semibold text-[#334155]">
-              Consultant Psychiatrist · 9+ years of experience
-            </p>
-
-            <p className="mt-2 text-sm text-[#64748B]">
-              MBBS, MD Psychiatry
-            </p>
-
-            {/* Specialisation Pills */}
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              {SPECIALISATION_PILLS.map((pill) => (
-                <span
-                  key={pill.label}
-                  className={cn(
-                    'rounded-full border px-3.5 py-1 text-xs sm:text-[13px] font-medium',
-                    pill.className
-                  )}
-                >
-                  {pill.label}
-                </span>
-              ))}
+      {/* Main Doctor Profiles & OPD Schedule */}
+      <div className="container max-w-[1180px] divide-y divide-[#E2E8F0]">
+        {DOCTORS.map((doctor, index) => (
+          <div
+            key={doctor.id}
+            className="py-14 sm:py-18 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+          >
+            {/* Left Column: Doctor Portrait Photo */}
+            <div className="lg:col-span-4 flex justify-center lg:justify-start">
+              <div className="w-full max-w-[360px] overflow-hidden rounded-2xl shadow-[0_20px_50px_-12px_rgba(20,45,107,0.22)] bg-white">
+                {doctor.image ? (
+                  <img
+                    src={doctor.image}
+                    alt={doctor.imageAlt}
+                    className="w-full aspect-square object-cover object-top block"
+                    loading="eager"
+                  />
+                ) : (
+                  <div className="w-full aspect-square bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFC] to-[#E2E8F0] flex flex-col items-center justify-center p-8 text-center">
+                    <div className="h-24 w-24 rounded-full bg-[#14357A] text-white flex items-center justify-center text-3xl font-bold tracking-tight shadow-md">
+                      {doctor.initials}
+                    </div>
+                    <p className="mt-4 text-lg font-bold text-[#14357A]">
+                      {doctor.name}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-[#475569]">
+                      Kannada · Online &amp; Clinic OPD
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
 
-            {/* OPD Schedule Cards */}
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-[660px]">
-              {OPD_SCHEDULE.map((slot) => (
-                <div
-                  key={slot.days}
-                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4"
-                >
-                  <p className="text-sm font-semibold text-[#1E3A8A]">
-                    {slot.days}
-                  </p>
-                  <p className="mt-1.5 text-sm sm:text-[15px] font-bold text-[#15803D] tabular-nums">
-                    {slot.hours}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {/* Right Column: Doctor Details, Specialisations, Timings & CTA */}
+            <div className="lg:col-span-8 flex flex-col items-start">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
+                {doctor.eyebrow}
+              </p>
 
-            {/* Primary CTA */}
-            <div className="mt-6">
-              <a
-                href="#callback-form"
-                className="inline-flex items-center justify-center rounded-lg bg-[#1A3B84] px-6 py-3.5 text-sm sm:text-[15px] font-semibold !text-white shadow-sm transition-colors hover:bg-[#142D6B]"
-                style={{ color: '#FFFFFF' }}
+              <h2
+                id={index === 0 ? 'doctor-showcase-title' : undefined}
+                className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
               >
-                <span className="!text-white" style={{ color: '#FFFFFF' }}>
-                  Book with Dr. Anu Yadav
-                </span>
-              </a>
+                {doctor.name}
+              </h2>
+
+              <p className="mt-2 text-base sm:text-[17px] font-semibold text-[#334155]">
+                {doctor.role}
+              </p>
+
+              <p className="mt-2 text-sm text-[#64748B]">
+                {doctor.credentials}
+              </p>
+
+              {/* Specialisation Pills */}
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {doctor.pills.map((pill) => (
+                  <span
+                    key={pill.label}
+                    className={cn(
+                      'rounded-full border px-3.5 py-1 text-xs sm:text-[13px] font-medium',
+                      pill.className
+                    )}
+                  >
+                    {pill.label}
+                  </span>
+                ))}
+              </div>
+
+              {/* OPD Schedule Cards */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-[660px]">
+                {doctor.schedules.map((slot) => (
+                  <div
+                    key={slot.days}
+                    className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4"
+                  >
+                    <p className="text-sm font-semibold text-[#1E3A8A]">
+                      {slot.days}
+                    </p>
+                    <p className="mt-1.5 text-sm sm:text-[15px] font-bold text-[#15803D] tabular-nums">
+                      {slot.hours}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Primary CTA */}
+              <div className="mt-6">
+                <a
+                  href="#callback-form"
+                  className="inline-flex items-center justify-center rounded-lg bg-[#1A3B84] px-6 py-3.5 text-sm sm:text-[15px] font-semibold !text-white shadow-sm transition-colors hover:bg-[#142D6B]"
+                  style={{ color: '#FFFFFF' }}
+                >
+                  <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                    {doctor.ctaLabel}
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );
