@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
-  ArrowRight,
   CloudRain,
   Wind,
   Repeat,
@@ -9,163 +8,63 @@ import {
   Brain,
   Baby,
   HeartHandshake,
-  MapPin,
 } from 'lucide-react';
 
-export interface OpdListItem {
-  id: string;
-  num: string;
-  badge: string;
-  tag: string;
-  title: string;
-  desc: string;
-  fullCaption: string;
-  img: string;
-  location: string;
-  badgeColor: string;
-  numColor: string;
-  hoverBorder: string;
-  activeBorder: string;
-  activeBg: string;
-  accentDot: string;
-}
-
-const OPD_EIGHT_ITEMS: OpdListItem[] = [
+const OPD_STEPS = [
   {
-    id: 'opd-step-1',
     num: '01',
     badge: 'Step 1',
-    tag: 'Consultation Step',
     title: 'Book your slot',
     desc: 'You can connect with us through call, WhatsApp message or fill the form given below.',
-    fullCaption: 'Step 1 — Book your slot: You can connect with us through call, WhatsApp message or fill the form given below.',
-    img: './src/assets/images/jp_nagar_clinic_interior_1796811855443.jpg',
-    location: 'JP Nagar & Online',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
   },
   {
-    id: 'opd-step-2',
     num: '02',
     badge: 'Step 2',
-    tag: 'Consultation Step',
     title: 'Meet the expert',
     desc: 'Connect with our experts and discuss your issues and concerns through a proper detailed history in a private setting.',
-    fullCaption: 'Step 2 — Meet the expert: Connect with our experts and discuss your issues and concerns through a proper detailed history in a private setting.',
-    img: './src/assets/images/clinic_consultation_room_1796811850845.jpg',
-    location: 'JP Nagar Clinic',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
   },
   {
-    id: 'opd-step-3',
     num: '03',
     badge: 'Step 3',
-    tag: 'Consultation Step',
     title: 'Build a care plan',
     desc: 'Understand your options, how you will experience the treatment and build an agreeable personalised plan for your concerns.',
-    fullCaption: 'Step 3 — Build a care plan: Understand your options, how you will experience the treatment and build an agreeable personalised plan for your concerns.',
-    img: './src/assets/images/tulasi_consultation_suite_1797325090003.jpg',
-    location: 'Personalised Care',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
   },
   {
-    id: 'opd-step-4',
     num: '04',
     badge: 'Step 4',
-    tag: 'Consultation Step',
     title: 'Follow up',
     desc: 'Our team reviews progress with you and adjust the plan according to the progress and your goals.',
-    fullCaption: 'Step 4 — Follow up: Our team reviews progress with you and adjust the plan according to the progress and your goals.',
-    img: './src/assets/images/family_support_lounge_1796811852478.jpg',
-    location: 'Clinic or Online',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
   },
+];
+
+const FACILITY_PHOTOS = [
   {
     id: 'opd-photo-1',
-    num: '05',
-    badge: 'Facility',
-    tag: 'Consultation Room',
-    title: 'Private consultation room',
-    desc: 'Sound-insulated room ensuring confidential, unhurried consultations.',
-    fullCaption: 'Private Consultation Room: Calm, sound-insulated room for psychiatric assessments, diagnosis, and confidential follow-up.',
+    label: 'Private consultation room',
+    sublabel: 'Suite 101, JP Nagar',
     img: './assets/img/facility/consultation-room.jpg',
-    location: 'Suite 101, JP Nagar',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
+    objectPosition: 'object-top',
   },
   {
     id: 'opd-photo-2',
-    num: '06',
-    badge: 'Facility',
-    tag: 'Waiting Lounge',
-    title: 'Discreet clinic waiting area',
-    desc: 'Quiet, private seating protecting comfort and confidentiality.',
-    fullCaption: 'Discreet Waiting Area: Quiet, private seating designed to protect comfort and confidentiality before your appointment.',
+    label: 'Discreet clinic waiting area',
+    sublabel: 'JP Nagar 4th Phase',
     img: './assets/img/facility/waiting-area.jpg',
-    location: 'JP Nagar 4th Phase',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
+    objectPosition: 'object-center',
   },
   {
     id: 'opd-photo-3',
-    num: '07',
-    badge: 'Facility',
-    tag: 'Patient Lounge',
-    title: 'Family & caregiver lounge',
-    desc: 'Welcoming space for accompanying parents, spouses, and family.',
-    fullCaption: 'Family & Caregiver Lounge: Welcoming space for accompanying parents, spouses, and family members during consultations.',
+    label: 'Family & caregiver lounge',
+    sublabel: 'JP Nagar 4th Phase',
     img: './assets/img/facility/family-lounge.jpg',
-    location: 'JP Nagar 4th Phase',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
+    objectPosition: 'object-center',
   },
   {
     id: 'opd-photo-4',
-    num: '08',
-    badge: 'Facility',
-    tag: 'Clinic Access',
-    title: 'JP Nagar clinic entrance',
-    desc: 'Opposite Clarence Public School, Dollar Layout, Bengaluru.',
-    fullCaption: 'Clinic Entrance: Accessible location at 166, 4th Cross Road, opposite Clarence Public School, Dollar Layout, Bengaluru 560078.',
+    label: 'JP Nagar clinic entrance',
+    sublabel: 'Opposite Clarence Public School',
     img: './assets/img/facility/clinic-entrance.jpg',
-    location: 'Opposite Clarence Public School',
-    badgeColor: 'bg-[#16337A] text-white',
-    numColor: 'bg-blue-100/90 text-[#16337A] border-blue-200',
-    hoverBorder: 'hover:border-[#16337A]/50 hover:bg-blue-50/40',
-    activeBorder: 'border-[#16337A]',
-    activeBg: 'bg-[#F0F5FD]',
-    accentDot: 'text-[#16337A]',
+    objectPosition: 'object-center',
   },
 ];
 
@@ -245,164 +144,84 @@ const CONCERNS = [
 ];
 
 export function OutpatientAndConcerns() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [hoveredListIdx, setHoveredListIdx] = useState<number | null>(null);
-
-  const activeItem = OPD_EIGHT_ITEMS[activeIdx] || OPD_EIGHT_ITEMS[0];
-
   return (
     <section id="conditions" className="go-services" aria-labelledby="outpatient-heading">
-      <div className="container">
-        <div className="go-services__head mb-6 sm:mb-8">
-          <p className="go-eyebrow">Outpatient Psychiatric Care</p>
-          <h2 id="outpatient-heading" className="go-display-title">
-            Your OPD visit- what to expect? &amp; Inside our Bangalore clinic
+      <div className="container max-w-[1180px]">
+        <div className="mb-8 sm:mb-10 max-w-2xl">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
+            Outpatient Psychiatric Care
+          </p>
+          <h2
+            id="outpatient-heading"
+            className="mt-2 text-3xl sm:text-4xl font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
+          >
+            Your OPD visit — what to expect?
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#475569]">
-            Follow our 4 structured consultation steps and explore our clinic facilities in JP Nagar. Click any item in the list to view its photo and details on the right.
+          <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+            Four structured consultation steps and a look inside our JP Nagar clinic.
           </p>
         </div>
 
-        {/* Unified 8-Item List + Section-Fitted Preview on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: Exactly 8 Compact Items in One Section with Color Design and Blur-Other Hover */}
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#16337A]">
-                OPD Steps &amp; Facility Guide (8)
-              </span>
-              <span className="text-xs text-[#64748B]">Hover to focus · Click to view photo</span>
-            </div>
-
-            <div
-              className="flex flex-col gap-2"
-              role="tablist"
-              aria-label="OPD Consultation Steps and Clinic Photos"
-              onMouseLeave={() => setHoveredListIdx(null)}
-            >
-              {OPD_EIGHT_ITEMS.map((item, idx) => {
-                const isActive = idx === activeIdx;
-                const isHovered = hoveredListIdx === idx;
-                const isOther = hoveredListIdx !== null && hoveredListIdx !== idx;
-
-                return (
-                  <React.Fragment key={item.id}>
-                    {idx === 4 && (
-                      <div className="my-1.5 border-t border-[#DDE4F0]" aria-hidden="true" />
-                    )}
-                    <button
-                      type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveIdx(idx)}
-                    onMouseEnter={() => setHoveredListIdx(idx)}
-                    onFocus={() => setHoveredListIdx(idx)}
-                    onBlur={() => setHoveredListIdx(null)}
-                    className={`group relative flex items-center gap-3 rounded-xl border p-2 sm:py-2.5 sm:px-3 text-left transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? `${item.activeBorder} ${item.activeBg} shadow-xs ring-2 ring-current/25`
-                        : `border-[#E2E8F0] bg-white ${item.hoverBorder}`
-                    } ${
-                      isHovered
-                        ? 'scale-[1.02] opacity-100 filter-none shadow-md z-10'
-                        : isOther
-                        ? 'scale-[0.98] opacity-40 blur-[2.5px] filter'
-                        : 'scale-100 opacity-100 filter-none'
-                    }`}
-                  >
-                    {/* Colored Number Badge */}
-                    <span
-                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums border transition-colors ${
-                        isActive
-                          ? `${item.badgeColor} border-transparent shadow-xs`
-                          : `${item.numColor} group-hover:border-current`
-                      }`}
-                    >
-                      {item.num}
-                    </span>
-
-                    {/* Middle Info */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${item.badgeColor}`}
-                        >
-                          {item.badge}
-                        </span>
-                        <span className="text-xs sm:text-sm font-bold text-[#142D6B] truncate">
-                          {item.title}
-                        </span>
-                      </div>
-                      <p className="text-[11px] sm:text-xs text-[#64748B] leading-snug mt-0.5">
-                        {item.desc}
-                      </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: 4 OPD Consultation Steps */}
+          <div className="lg:col-span-6 flex flex-col gap-3.5">
+            {OPD_STEPS.map((step) => (
+              <div
+                key={step.num}
+                className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(20,45,107,0.04)]"
+              >
+                <div className="flex items-start gap-3.5">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] border border-[#D6E4FF] text-xs font-bold text-[#16337A] tabular-nums">
+                    {step.num}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#16337A] text-white">
+                        {step.badge}
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-[#142D6B]">
+                        {step.title}
+                      </h3>
                     </div>
-
-                    {/* Action Arrow with Matching Accent */}
-                    <span
-                      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
-                        isActive
-                          ? `${item.badgeColor} text-white`
-                          : 'border border-[#CBD5E1] bg-[#F6F8FC] text-[#142D6B] group-hover:bg-[#16337A] group-hover:text-white'
-                      }`}
-                    >
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </button>
-                </React.Fragment>
-              );
-              })}
-            </div>
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* Right Column: Photo & Details Fitted Within Section */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start w-full">
-            <div className="rounded-2xl border border-[#D8E1EE] bg-white shadow-sm overflow-hidden flex flex-col">
-              {/* Photo Fitted within section */}
-              <div
-                className={`relative overflow-hidden bg-[#0A1633] transition-all duration-300 ${
-                  activeIdx >= 4
-                    ? 'aspect-[3/4] max-h-[480px] w-full'
-                    : 'aspect-[4/3] w-full'
-                }`}
-              >
-                <img
-                  key={activeItem.img}
-                  src={activeItem.img}
-                  alt={activeItem.title}
-                  loading="lazy"
-                  style={{ width: '100%', height: '100%' }}
-                  className={`!h-full !w-full object-cover block ${
-                    activeItem.id === 'opd-photo-1' ? 'object-top' : 'object-center'
-                  }`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
-
-                <span
-                  className={`absolute top-2.5 left-2.5 rounded-md px-2 py-0.5 text-xs font-bold shadow-sm ${activeItem.badgeColor}`}
+          {/* Right Column: Facility Pictures with Labels */}
+          <div className="lg:col-span-6">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#16337A] mb-3">
+              Inside our Bangalore clinic
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {FACILITY_PHOTOS.map((photo) => (
+                <figure
+                  key={photo.id}
+                  className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm flex flex-col"
                 >
-                  {activeItem.num} · {activeItem.badge}
-                </span>
-              </div>
-
-              {/* Caption Card */}
-              <div className="p-4 sm:p-5 flex flex-col gap-1.5 bg-white border-t border-[#E2E8F0]">
-                <div className="flex items-center justify-between gap-2">
-                  <span className={`text-[11px] font-bold uppercase tracking-wider ${activeItem.accentDot}`}>
-                    {activeItem.tag}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-[#52607A]">
-                    <MapPin className="h-3.5 w-3.5 text-[#16337A]" />
-                    {activeItem.location}
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#142D6B]">
-                  {activeItem.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  {activeItem.fullCaption}
-                </p>
-              </div>
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#F1F5F9]">
+                    <img
+                      src={photo.img}
+                      alt={photo.label}
+                      loading="lazy"
+                      style={{ width: '100%', height: '100%' }}
+                      className={`!h-full !w-full object-cover block ${photo.objectPosition}`}
+                    />
+                  </div>
+                  <figcaption className="px-3.5 py-2.5 border-t border-[#E2E8F0] bg-white">
+                    <p className="text-xs sm:text-sm font-bold text-[#142D6B]">
+                      {photo.label}
+                    </p>
+                    <p className="text-[11px] text-[#64748B] mt-0.5">
+                      {photo.sublabel}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </div>
@@ -410,7 +229,7 @@ export function OutpatientAndConcerns() {
 
       {/* Part B: Concerns We Treat — Clean 8-Box Light Grid */}
       <div className="border-t border-[#E2E8F0] bg-white py-14 sm:py-16 mt-14 sm:mt-16">
-        <div className="container">
+        <div className="container max-w-[1180px]">
           <div className="max-w-2xl">
             <p className="go-eyebrow">Concerns We Treat</p>
             <h2 className="go-display-title">
