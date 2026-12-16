@@ -399,13 +399,48 @@ export default function ScrollTriggeredVideoHero({
   );
 }
 
+const QUICK_FACTS = [
+  { title: 'Mon to Sat', subtitle: 'Clinic OPD, 10 am to 5 pm' },
+  { title: '₹1,000', subtitle: '20-minute consultation', isFee: true },
+  { title: 'JP Nagar', subtitle: 'Opposite Clarence Public School' },
+  { title: 'Clinic or online', subtitle: 'Choose what suits your schedule' },
+];
+
 export function DoctorAndOpdSection() {
   return (
-    <section
-      id="doctor-heading"
-      className="bg-[#E8EEF9] border-b border-[#DCE4F5] py-14 sm:py-20"
-      aria-labelledby="doctor-showcase-title"
-    >
+    <>
+      {/* Quick Facts Strip Below Hero */}
+      <section className="bg-white border-b border-[#E4E0D6]" aria-label="OPD quick facts">
+        <div className="container max-w-[1180px] py-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {QUICK_FACTS.map((fact) => (
+              <div key={fact.title}>
+                <p
+                  className="text-2xl sm:text-[26px] font-medium leading-[1.15] text-[#0F1B3D] tabular-nums"
+                  style={{ fontFamily: 'var(--font-heading)' }}
+                >
+                  {fact.isFee ? (
+                    <>
+                      ₹<span data-config="fee">1,000</span>
+                    </>
+                  ) : (
+                    fact.title
+                  )}
+                </p>
+                <p className="mt-1.5 text-sm sm:text-[15px] leading-snug text-[#4A5470]">
+                  {fact.subtitle}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="doctor-heading"
+        className="bg-[#E8EEF9] border-b border-[#DCE4F5] py-14 sm:py-20"
+        aria-labelledby="doctor-showcase-title"
+      >
       {/* Anchor for any OPD timings links */}
       <div id="opd-timings" className="sr-only" aria-hidden="true" />
 
@@ -506,6 +541,7 @@ export function DoctorAndOpdSection() {
           ))}
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }
