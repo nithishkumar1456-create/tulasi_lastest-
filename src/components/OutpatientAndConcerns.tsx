@@ -43,7 +43,7 @@ const FACILITY_PHOTOS = [
     label: 'Private consultation room',
     sublabel: 'Suite 101, JP Nagar',
     img: './assets/img/facility/consultation-room.jpg',
-    objectPosition: 'object-[50%_20%]',
+    objectPosition: 'object-[50%_60%]',
   },
   {
     id: 'opd-photo-2',
