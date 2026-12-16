@@ -199,10 +199,10 @@ export function OutpatientAndConcerns() {
                         : 'border-[#E2E8F0] bg-white hover:border-[#16337A]/50 hover:bg-blue-50/40'
                     } ${
                       isHovered
-                        ? 'scale-[1.01] opacity-100 filter-none shadow-md z-10'
+                        ? 'scale-[1.02] opacity-100 filter-none shadow-md z-10'
                         : isOther
-                        ? 'opacity-65'
-                        : 'opacity-100'
+                        ? 'scale-[0.98] opacity-40 blur-[4px] filter'
+                        : 'scale-100 opacity-100 filter-none'
                     }`}
                   >
                     {/* Number Badge */}
