@@ -289,89 +289,111 @@ export default function ScrollTriggeredVideoHero({
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-30 flex min-h-[calc(100dvh-64px)] w-full items-center justify-start px-5 py-16 md:px-10 lg:px-14">
-        <motion.div
-          variants={textContainer}
-          initial="hidden"
-          animate="visible"
-          className="w-full max-w-4xl mr-auto"
-        >
-          <div className="overflow-hidden py-1 mb-5">
-            <motion.h1
-              id="hero-main-heading"
-              variants={textReveal}
-              className="hero-scroll__h1 max-w-4xl text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-white tracking-[-0.03em] leading-[1.08] text-balance"
+      <div className="relative z-30 flex min-h-[calc(100dvh-64px)] w-full items-center py-14 sm:py-16">
+        <div className="container max-w-[1180px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <motion.div
+              variants={textContainer}
+              initial="hidden"
+              animate="visible"
+              className="lg:col-span-7 w-full"
             >
-              {HERO_CHAPTER.subtitle}
-            </motion.h1>
+              <div className="overflow-hidden py-1 mb-5">
+                <motion.h1
+                  id="hero-main-heading"
+                  variants={textReveal}
+                  className="hero-scroll__h1 text-3xl sm:text-5xl lg:text-[3.1rem] font-bold text-white tracking-[-0.03em] leading-[1.08] text-balance"
+                >
+                  {HERO_CHAPTER.subtitle}
+                </motion.h1>
+              </div>
+
+              <motion.div
+                variants={fadeIn}
+                className="max-w-2xl p-5 sm:p-6 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-2xl"
+              >
+                <p className="hero-scroll__desc text-base sm:text-[17px] text-[#E6EEF9] leading-relaxed">
+                  {HERO_CHAPTER.description}
+                </p>
+
+                <ul className="mt-5 pt-4 border-t border-white/15 flex flex-col gap-2.5 text-sm sm:text-base text-white">
+                  {HERO_CHAPTER.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-center gap-2.5">
+                      <Check className="h-4 w-4 shrink-0 text-[#C7DCFF]" aria-hidden="true" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              <motion.div
+                variants={fadeIn}
+                className="mt-6 flex flex-wrap items-center gap-3"
+              >
+                <a
+                  href="#callback-form"
+                  className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm sm:text-base font-semibold !text-[#1C3C8C] shadow-md transition hover:bg-[#E8EEF9]"
+                  style={{ color: '#1C3C8C' }}
+                >
+                  <span className="!text-[#1C3C8C]" style={{ color: '#1C3C8C' }}>
+                    Request appointment
+                  </span>
+                </a>
+
+                <a
+                  href="tel:+917707070001"
+                  data-config="phone-link"
+                  data-conversion="call"
+                  className="inline-flex items-center justify-center rounded-xl border border-white/60 bg-white/10 px-5 py-3 text-sm sm:text-base font-semibold !text-white backdrop-blur-xs transition hover:bg-white/20"
+                  style={{ color: '#FFFFFF' }}
+                >
+                  <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                    Call <span data-config="phone-display">+91 77070 70001</span>
+                  </span>
+                </a>
+
+                <a
+                  href="https://wa.me/918800000255?text=Hi%2C%20I%20would%20like%20to%20book%20a%20psychiatry%20OPD%20appointment%20in%20Bangalore."
+                  data-config="whatsapp-link"
+                  data-conversion="whatsapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-xl border border-white/60 bg-white/10 px-5 py-3 text-sm sm:text-base font-semibold !text-white backdrop-blur-xs transition hover:bg-white/20"
+                  style={{ color: '#FFFFFF' }}
+                >
+                  <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                    WhatsApp us
+                  </span>
+                </a>
+              </motion.div>
+
+              <motion.p
+                variants={fadeIn}
+                className="mt-5 max-w-xl text-xs sm:text-sm text-[#DCE4F8] leading-relaxed"
+              >
+                {HERO_CHAPTER.footerNote}
+              </motion.p>
+            </motion.div>
+
+            {/* Right Column: JP Nagar Clinic Entrance Photo */}
+            <motion.div
+              variants={fadeIn}
+              initial="hidden"
+              animate="visible"
+              className="lg:col-span-5 w-full"
+            >
+              <div className="w-full aspect-[4/3] overflow-hidden rounded-[20px] border border-white/20 bg-[#E8EEF9] shadow-2xl">
+                <img
+                  src="./assets/img/facility/clinic-entrance.jpg"
+                  alt="JP Nagar clinic entrance"
+                  style={{ width: '100%', height: '100%' }}
+                  className="!h-full !w-full object-cover object-[50%_55%] block"
+                  loading="eager"
+                />
+              </div>
+            </motion.div>
           </div>
-
-          <motion.div
-            variants={fadeIn}
-            className="max-w-2xl p-5 sm:p-6 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-2xl"
-          >
-            <p className="hero-scroll__desc text-base sm:text-[17px] text-[#E6EEF9] leading-relaxed">
-              {HERO_CHAPTER.description}
-            </p>
-
-            <ul className="mt-5 pt-4 border-t border-white/15 flex flex-col gap-2.5 text-sm sm:text-base text-white">
-              {HERO_CHAPTER.bullets.map((bullet) => (
-                <li key={bullet} className="flex items-center gap-2.5">
-                  <Check className="h-4 w-4 shrink-0 text-[#C7DCFF]" aria-hidden="true" />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          <motion.div
-            variants={fadeIn}
-            className="mt-6 flex flex-wrap items-center gap-3"
-          >
-            <a
-              href="#callback-form"
-              className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm sm:text-base font-semibold !text-[#1C3C8C] shadow-md transition hover:bg-[#E8EEF9]"
-              style={{ color: '#1C3C8C' }}
-            >
-              <span className="!text-[#1C3C8C]" style={{ color: '#1C3C8C' }}>
-                Request appointment
-              </span>
-            </a>
-
-            <a
-              href="tel:+917707070001"
-              data-config="phone-link"
-              data-conversion="call"
-              className="inline-flex items-center justify-center rounded-xl border border-white/60 bg-white/10 px-5 py-3 text-sm sm:text-base font-semibold !text-white backdrop-blur-xs transition hover:bg-white/20"
-              style={{ color: '#FFFFFF' }}
-            >
-              <span className="!text-white" style={{ color: '#FFFFFF' }}>
-                Call <span data-config="phone-display">+91 77070 70001</span>
-              </span>
-            </a>
-
-            <a
-              href="https://wa.me/918800000255?text=Hi%2C%20I%20would%20like%20to%20book%20a%20psychiatry%20OPD%20appointment%20in%20Bangalore."
-              data-config="whatsapp-link"
-              data-conversion="whatsapp"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border border-white/60 bg-white/10 px-5 py-3 text-sm sm:text-base font-semibold !text-white backdrop-blur-xs transition hover:bg-white/20"
-              style={{ color: '#FFFFFF' }}
-            >
-              <span className="!text-white" style={{ color: '#FFFFFF' }}>
-                WhatsApp us
-              </span>
-            </a>
-          </motion.div>
-
-          <motion.p
-            variants={fadeIn}
-            className="mt-5 max-w-xl text-xs sm:text-sm text-[#DCE4F8] leading-relaxed"
-          >
-            {HERO_CHAPTER.footerNote}
-          </motion.p>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
