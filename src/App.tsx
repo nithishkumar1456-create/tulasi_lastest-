@@ -9,7 +9,6 @@ import {
   ComparisonSection,
   RecognitionSection,
 } from './components/ComparisonRecognitionLocation';
-import { ClinicGallery } from './components/ClinicGallery';
 import { FaqSection } from './components/FaqSection';
 import { SiteFooter } from './components/SiteFooter';
 import { FloatingSideActions } from './components/FloatingSideActions';
@@ -46,7 +45,6 @@ export function App() {
         <OutpatientAndConcerns />
         <WhenHelpSection />
         <ComparisonSection />
-        <ClinicGallery />
         <RecognitionSection />
         <FaqSection />
 

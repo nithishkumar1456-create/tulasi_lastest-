@@ -6,18 +6,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from 'framer-motion';
-import {
-  Award,
-  Building2,
-  Calendar,
-  ChevronRight,
-  Clock,
-  GraduationCap,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface HeroChapter {
@@ -37,8 +26,8 @@ const HERO_CHAPTER = {
   title: 'JP Nagar OPD',
   subtitle: 'Enhance your well-being with our psychiatrist in Bangalore',
   videoUrl:
-    'https://cdn.21st.dev/assets/mirror/5d/5d00d3f51a1f753bb8f106955b9e116d86e82f34b173166ee79275ab10e670b1.mp4',
-  fallbackUrl: '/footer-background.mp4',
+    './assets/aistudio/7200765-uhd_3840_2160_25fps_6b192ee5.mp4',
+  fallbackUrl: './footer-background.mp4',
   description:
     'Private, unhurried psychiatric consultations at JP Nagar 4th Phase or online. Dr. Anu Yadav evaluates adults, children, adolescents, and families—backed by Tulasi Healthcare’s 25+ years of clinical care.',
 };
@@ -76,13 +65,31 @@ const HERO_HIGHLIGHTS = [
   { value: 'Clinic or Online', label: 'Private & confidential care' },
 ];
 
-const SPECIALISATIONS = [
-  'Anxiety',
-  'OCD',
-  'Phobias',
-  'Psychotic Disorders',
-  'ADHD',
-  'Autism Spectrum Disorder',
+const SPECIALISATION_PILLS = [
+  {
+    label: 'Anxiety',
+    className: 'bg-[#EEF4FF] border-[#D6E4FF] text-[#1D4ED8]',
+  },
+  {
+    label: 'OCD',
+    className: 'bg-[#F5F0FF] border-[#E4D9FF] text-[#6D28D9]',
+  },
+  {
+    label: 'Phobias',
+    className: 'bg-[#ECFDF5] border-[#C6F6D5] text-[#15803D]',
+  },
+  {
+    label: 'Psychotic Disorders',
+    className: 'bg-[#FFF7ED] border-[#FED7AA] text-[#C2410C]',
+  },
+  {
+    label: 'ADHD',
+    className: 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]',
+  },
+  {
+    label: 'Autism Spectrum Disorder',
+    className: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0F766E]',
+  },
 ];
 
 const OPD_SCHEDULE = [
@@ -236,7 +243,7 @@ export default function ScrollTriggeredVideoHero({
       <div className="absolute inset-0 h-full w-full overflow-hidden bg-black">
         <video
           ref={heroVideoRef}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover filter blur-[6px] scale-105"
           autoPlay
           muted
           loop
@@ -332,190 +339,97 @@ export default function ScrollTriggeredVideoHero({
 
 export function DoctorAndOpdSection() {
   return (
-    <>
-      {/* Dr. Anu Yadav Section */}
-      <section
-        id="doctor-heading"
-        className="bg-white py-16 sm:py-24 border-b border-[#E2E8F0]"
-        aria-labelledby="doctor-showcase-title"
-      >
-        <div className="container max-w-[1180px]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <div>
-                <p className="go-eyebrow mb-2">About the Doctor</p>
-                <h2
-                  id="doctor-showcase-title"
-                  className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#142D6B] tracking-[-0.025em] leading-[1.12]"
-                >
-                  Dr. Anu Yadav — Consultant Psychiatrist
-                </h2>
-              </div>
+    <section
+      id="doctor-heading"
+      className="bg-white border-b border-[#E2E8F0]"
+      aria-labelledby="doctor-showcase-title"
+    >
+      {/* Anchor for any OPD timings links */}
+      <div id="opd-timings" className="sr-only" aria-hidden="true" />
 
-              <div className="p-6 rounded-2xl border border-[#E2E8F0] bg-[#F6F8FC] shadow-sm">
-                <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
-                  Connect with Dr. Anu Yadav (MBBS, MD Psychiatry, holding 9+ years of
-                  experience) for a detailed assessment, diagnosis, medication review, and
-                  follow-up. She evaluates all age groups and family concerns, backed by Tulasi
-                  Healthcare’s 25+ years of psychiatric care and 225-bed hospitals in Delhi NCR.
-                </p>
-
-                <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#142D6B] mb-2.5">
-                    Clinical Specialisations
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {SPECIALISATIONS.map((chip) => (
-                      <span
-                        key={chip}
-                        className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#142D6B]"
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <a
-                  href="#opd-timings"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#16337A] px-7 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-[#10245C] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#16337A] focus:ring-offset-2 cursor-pointer"
-                >
-                  <Clock className="h-5 w-5 text-[#C7DCFF]" aria-hidden="true" />
-                  <span className="text-white">View OPD Timings</span>
-                  <ChevronRight className="h-5 w-5 text-[#C7DCFF]" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="mx-auto max-w-[440px] rounded-2xl border border-[#E2E8F0] bg-[#F6F8FC] p-3 shadow-lg">
-                <div className="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#142D6B]">
-                  <img
-                    src="./assets/aistudio/dr-anu_4e8b1617.jpg"
-                    alt="Dr. Anu Yadav, Consultant Psychiatrist at Tulasi Healthcare Bangalore"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
-                <div className="px-2 pt-3 pb-1 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-base font-bold text-[#142D6B]">Dr. Anu Yadav</p>
-                    <p className="text-xs text-[#52607A]">
-                      MBBS, MD Psychiatry · JP Nagar, Bangalore
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#142D6B] shrink-0">
-                    <Award className="h-3.5 w-3.5 text-[#16337A]" />
-                    9+ Yrs
-                  </span>
-                </div>
-              </div>
+      {/* Main Doctor Profile & OPD Schedule */}
+      <div className="container max-w-[1180px] py-14 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Doctor Portrait Photo */}
+          <div className="lg:col-span-4 flex justify-center lg:justify-start">
+            <div className="w-full max-w-[360px] overflow-hidden rounded-2xl shadow-[0_20px_50px_-12px_rgba(20,45,107,0.22)] bg-white">
+              <img
+                src="./assets/aistudio/dr-anu_4e8b1617.jpg"
+                alt="Dr. Anu Yadav, Consultant Psychiatrist at Tulasi Healthcare Bangalore"
+                className="w-full aspect-square object-cover object-top block"
+                loading="eager"
+              />
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* OPD Timings Section */}
-      <section
-        id="opd-timings"
-        className="bg-white py-16 sm:py-24 border-b border-[#E2E8F0]"
-        aria-labelledby="opd-timings-heading"
-      >
-        <div className="container max-w-4xl">
-          <div className="flex flex-col gap-6">
-            <div>
-              <p className="go-eyebrow mb-2">OPD Schedule &amp; Booking</p>
-              <h2
-                id="opd-timings-heading"
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#142D6B] tracking-[-0.025em] leading-[1.12]"
-              >
-                OPD timings &amp; direct booking in JP Nagar
-              </h2>
+          {/* Right Column: Doctor Details, Specialisations, Timings & CTA */}
+          <div className="lg:col-span-8 flex flex-col items-start">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
+              Your psychiatrist at the Bangalore OPD
+            </p>
+
+            <h2
+              id="doctor-showcase-title"
+              className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
+            >
+              Dr. Anu Yadav
+            </h2>
+
+            <p className="mt-2 text-base sm:text-[17px] font-semibold text-[#334155]">
+              Consultant Psychiatrist · 9+ years of experience
+            </p>
+
+            <p className="mt-2 text-sm text-[#64748B]">
+              MBBS, MD Psychiatry
+            </p>
+
+            {/* Specialisation Pills */}
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {SPECIALISATION_PILLS.map((pill) => (
+                <span
+                  key={pill.label}
+                  className={cn(
+                    'rounded-full border px-3.5 py-1 text-xs sm:text-[13px] font-medium',
+                    pill.className
+                  )}
+                >
+                  {pill.label}
+                </span>
+              ))}
             </div>
 
-            <div className="p-6 sm:p-8 rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
-              <p className="text-base text-[#475569] leading-relaxed mb-6">
-                Visit us at 166, 4th Cross Road, opposite Clarence Public School, JP Nagar 4th Phase,
-                or choose an online video slot. ₹1,000 for a 20-minute consultation.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {OPD_SCHEDULE.map((slot) => (
-                  <div
-                    key={slot.days}
-                    className="flex items-center gap-4 rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] p-4"
-                  >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#16337A] text-white">
-                      <Calendar className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-medium text-[#52607A]">{slot.days}</p>
-                      <p className="text-base font-bold text-[#142D6B] tabular-nums mt-0.5">
-                        {slot.hours}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 pt-6 border-t border-[#E2E8F0] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-[#475569]">
-                <div className="flex items-center gap-2">
-                  <GraduationCap className="h-4 w-4 text-[#16337A] shrink-0" />
-                  <span>MBBS, MD Psychiatry</span>
+            {/* OPD Schedule Cards */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-[660px]">
+              {OPD_SCHEDULE.map((slot) => (
+                <div
+                  key={slot.days}
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4"
+                >
+                  <p className="text-sm font-semibold text-[#1E3A8A]">
+                    {slot.days}
+                  </p>
+                  <p className="mt-1.5 text-sm sm:text-[15px] font-bold text-[#15803D] tabular-nums">
+                    {slot.hours}
+                  </p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Building2 className="h-4 w-4 text-[#16337A] shrink-0" />
-                  <span>25+ Years Legacy</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#16337A] shrink-0" />
-                  <span>JP Nagar 4th Phase</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#16337A] shrink-0" />
-                  <span>₹1,000 · 20-min OPD</span>
-                </div>
-              </div>
+              ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Primary CTA */}
+            <div className="mt-6">
               <a
                 href="#callback-form"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#16337A] px-7 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-[#10245C] hover:shadow-xl cursor-pointer"
+                className="inline-flex items-center justify-center rounded-lg bg-[#1A3B84] px-6 py-3.5 text-sm sm:text-[15px] font-semibold !text-white shadow-sm transition-colors hover:bg-[#142D6B]"
+                style={{ color: '#FFFFFF' }}
               >
-                <Calendar className="h-5 w-5 text-[#C7DCFF]" aria-hidden="true" />
-                <span className="text-white">Book with Dr. Anu Yadav</span>
-                <ChevronRight className="h-5 w-5 text-[#C7DCFF]" aria-hidden="true" />
-              </a>
-
-              <a
-                href="tel:+917707070001"
-                data-config="phone-link"
-                data-conversion="call"
-                className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-semibold text-[#142D6B] shadow-sm transition hover:bg-[#F6F8FC]"
-              >
-                <Phone className="h-4 w-4 text-[#16337A]" />
-                <span>
-                  Call <span data-config="phone-display">+91 77070 70001</span>
+                <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                  Book with Dr. Anu Yadav
                 </span>
-              </a>
-
-              <a
-                href="https://wa.me/918800000255?text=Hi%2C%20I%20would%20like%20to%20book%20a%20psychiatry%20OPD%20appointment%20in%20Bangalore."
-                data-config="whatsapp-link"
-                data-conversion="whatsapp"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#16845B] px-7 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-[#126B4A] hover:shadow-xl cursor-pointer"
-              >
-                <MessageCircle className="h-5 w-5 text-white" aria-hidden="true" />
-                <span className="text-white">WhatsApp us</span>
               </a>
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
