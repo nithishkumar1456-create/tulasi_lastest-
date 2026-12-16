@@ -357,7 +357,7 @@ export function DoctorAndOpdSection() {
   return (
     <section
       id="doctor-heading"
-      className="bg-white border-b border-[#E2E8F0] py-14 sm:py-20"
+      className="bg-white border-b border-[#E4E0D6] py-14 sm:py-20"
       aria-labelledby="doctor-showcase-title"
     >
       {/* Anchor for any OPD timings links */}
@@ -366,12 +366,13 @@ export function DoctorAndOpdSection() {
       <div className="container max-w-[1180px]">
         {/* Section Header */}
         <div className="mb-8 sm:mb-10 max-w-2xl">
-          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1C3C8C]">
             Your psychiatrists
           </p>
           <h2
             id="doctor-showcase-title"
-            className="mt-2 text-3xl sm:text-4xl font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
+            className="mt-2 text-3xl sm:text-4xl font-semibold text-[#0F1B3D] tracking-[-0.02em] leading-[1.15]"
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             Two consultant psychiatrists, at the clinic and online
           </h2>
@@ -382,10 +383,10 @@ export function DoctorAndOpdSection() {
           {DOCTORS.map((doctor) => (
             <article
               key={doctor.id}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-[0_6px_28px_rgba(20,45,107,0.06)] flex flex-col sm:flex-row gap-6 items-start"
+              className="rounded-2xl border border-[#E4E0D6] bg-white p-6 sm:p-7 shadow-[0_6px_28px_rgba(15,27,61,0.06)] flex flex-col sm:flex-row gap-6 items-start"
             >
               {/* Doctor Portrait */}
-              <div className="w-full sm:w-[170px] md:w-[185px] shrink-0 overflow-hidden rounded-xl bg-[#E5ECFA] aspect-[3/4]">
+              <div className="w-full sm:w-[170px] md:w-[185px] shrink-0 overflow-hidden rounded-xl bg-[#E8EEF9] aspect-[3/4]">
                 {doctor.image ? (
                   <img
                     src={doctor.image}
@@ -396,7 +397,7 @@ export function DoctorAndOpdSection() {
                   />
                 ) : (
                   <div className="h-full w-full flex items-center justify-center p-4 text-center">
-                    <span className="text-xs font-medium text-[#334155]">
+                    <span className="text-xs font-medium text-[#33427A]">
                       Photo: {doctor.name}
                     </span>
                   </div>
@@ -405,13 +406,16 @@ export function DoctorAndOpdSection() {
 
               {/* Doctor Content */}
               <div className="min-w-0 flex-1 flex flex-col items-start h-full">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#14357A] tracking-[-0.015em] leading-snug">
+                <h3
+                  className="text-xl sm:text-2xl font-semibold text-[#0F1B3D] tracking-[-0.015em] leading-snug"
+                  style={{ fontFamily: 'var(--font-heading)' }}
+                >
                   {doctor.name}
                 </h3>
-                <p className="mt-1 text-xs sm:text-[13px] font-medium text-[#334155] leading-snug">
+                <p className="mt-1 text-xs sm:text-[13px] font-medium text-[#3E4A6B] leading-snug">
                   {doctor.role}
                 </p>
-                <p className="mt-0.5 text-xs text-[#64748B]">
+                <p className="mt-0.5 text-xs text-[#4A5470]">
                   {doctor.credentials}
                 </p>
 
@@ -420,7 +424,7 @@ export function DoctorAndOpdSection() {
                   {doctor.pills.map((pill) => (
                     <span
                       key={pill}
-                      className="rounded-full border border-[#DCE7FA] bg-[#EEF4FF] px-3 py-1 text-[11px] sm:text-xs font-medium text-[#1E3A8A]"
+                      className="rounded-full bg-[#E8EEF9] px-3 py-1 text-[11px] sm:text-xs font-medium text-[#1C3C8C]"
                     >
                       {pill}
                     </span>
@@ -428,10 +432,10 @@ export function DoctorAndOpdSection() {
                 </div>
 
                 {/* Timings / Languages */}
-                <div className="mt-4 space-y-1.5 text-xs sm:text-[13px] text-[#475569]">
+                <div className="mt-4 space-y-1.5 text-xs sm:text-[13px] text-[#4A5470]">
                   {doctor.details.map((item) => (
                     <p key={item.label} className="leading-snug">
-                      <strong className="font-semibold text-[#142D6B]">
+                      <strong className="font-semibold text-[#0F1B3D]">
                         {item.label}
                       </strong>{' '}
                       · {item.value}
@@ -443,7 +447,7 @@ export function DoctorAndOpdSection() {
                 <div className="mt-5 pt-1">
                   <a
                     href="#callback-form"
-                    className="inline-flex items-center justify-center rounded-lg bg-[#1A3B84] px-5 py-2.5 text-xs sm:text-sm font-semibold !text-white shadow-xs transition-colors hover:bg-[#142D6B]"
+                    className="inline-flex items-center justify-center rounded-xl bg-[#1C3C8C] px-5 py-2.5 text-xs sm:text-sm font-semibold !text-white shadow-xs transition-colors hover:bg-[#0F1B3D]"
                     style={{ color: '#FFFFFF' }}
                   >
                     <span className="!text-white" style={{ color: '#FFFFFF' }}>

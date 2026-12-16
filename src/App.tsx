@@ -50,8 +50,8 @@ export function App() {
 
         {/* Closing Royal-Navy CTA Band */}
         <section
-          className="cta-final bg-[#16337A] !text-white"
-          style={{ backgroundColor: '#16337A', color: '#FFFFFF' }}
+          className="cta-final bg-[#1C3C8C] !text-white"
+          style={{ backgroundColor: '#1C3C8C', color: '#FFFFFF' }}
           aria-labelledby="closing-cta-heading"
         >
           <div className="container cta-final__inner">

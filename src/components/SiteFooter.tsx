@@ -5,8 +5,8 @@ export function SiteFooter() {
   return (
     <footer
       id="site-footer-root"
-      className="border-t border-white/15 bg-[#122A66] !text-white"
-      style={{ backgroundColor: '#122A66', color: '#FFFFFF' }}
+      className="border-t border-white/15 bg-[#0F1B3D] !text-white"
+      style={{ backgroundColor: '#0F1B3D', color: '#FFFFFF' }}
       role="contentinfo"
     >
       <div className="mx-auto max-w-[1180px] px-5 py-4 md:px-8">

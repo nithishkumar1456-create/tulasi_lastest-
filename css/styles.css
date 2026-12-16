@@ -8,19 +8,19 @@
    1. DESIGN TOKENS
    -------------------------------------------------------------------------- */
 :root {
-  /* Royal Blue & Crisp White healthcare palette (matched to reference) */
-  --lavender: #E6EEF9; /* Soft ice-blue sections, chips, subtle tints */
+  /* Warm Parchment, Ice-Blue & Royal Navy healthcare palette */
+  --lavender: #E8EEF9; /* Soft ice-blue sections, chips, subtle tints */
   --magenta: #4A74D1; /* Decorative cobalt accents only; never text/icons on white */
   --purple: #1C3C8C; /* Primary royal blue: buttons, links, focus */
-  --plum: #142D6B; /* Deep royal blue: headings, hover states */
-  --navy: #16337A; /* Rich royal navy: booking panel, closing CTA, footer */
+  --plum: #0F1B3D; /* Deep ink navy: headings, hover states */
+  --navy: #0F1B3D; /* Deep ink navy: dark panels & footer */
   --white: #FFFFFF;
-  --offwhite: #F6F8FC;
-  --text: #16213E;
-  --muted: #52607A; /* Never use on --lavender; use --text there */
-  --border: #D8E1EE;
+  --offwhite: #F6F3EC;
+  --text: #0F1B3D;
+  --muted: #4A5470; /* Never use on --lavender; use --text there */
+  --border: #E4E0D6;
   --whatsapp: #1C3C8C; /* Harmonized with royal-blue & white button system */
-  --success: #1F6F54;
+  --success: #1E7A4F;
   --error: #B3261E;
   --urgent: #B3452F; /* Admission variant (.theme-urgent) only */
 
@@ -28,8 +28,8 @@
   --accent: var(--purple);
   --accent-hover: var(--plum);
 
-  /* Single Unified Typography */
-  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Editorial Serif Headings + Clean Sans Body */
+  --font-heading: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Fixed uniform type scale */

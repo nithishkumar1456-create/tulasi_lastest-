@@ -145,19 +145,20 @@ export function OutpatientAndConcerns() {
   const activeStep = OPD_STEPS[activeIdx] || OPD_STEPS[0];
 
   return (
-    <section id="conditions" className="go-services" aria-labelledby="outpatient-heading">
+    <section id="conditions" className="go-services bg-[#F6F3EC]" aria-labelledby="outpatient-heading">
       <div className="container max-w-[1180px]">
         <div className="mb-8 sm:mb-10 max-w-2xl">
-          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1C3C8C]">
             Outpatient Psychiatric Care
           </p>
           <h2
             id="outpatient-heading"
-            className="mt-2 text-3xl sm:text-4xl font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
+            className="mt-2 text-3xl sm:text-4xl font-semibold text-[#0F1B3D] tracking-[-0.02em] leading-[1.15]"
+            style={{ fontFamily: 'var(--font-heading)' }}
           >
             Your OPD visit — what to expect?
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-[#3E4A6B] leading-relaxed">
             Four structured consultation steps. Click any step to view the corresponding clinic space on the right.
           </p>
         </div>
@@ -166,10 +167,10 @@ export function OutpatientAndConcerns() {
           {/* Left Column: 4 Interactive OPD Steps */}
           <div className="lg:col-span-7 flex flex-col">
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#16337A]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1C3C8C]">
                 OPD Consultation Steps (4)
               </span>
-              <span className="text-xs text-[#64748B]">Click a step to view clinic photo</span>
+              <span className="text-xs text-[#4A5470]">Click a step to view clinic photo</span>
             </div>
 
             <div
@@ -195,8 +196,8 @@ export function OutpatientAndConcerns() {
                     onBlur={() => setHoveredIdx(null)}
                     className={`group relative flex items-center gap-3.5 rounded-xl border p-3.5 sm:p-4 text-left transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? 'border-[#16337A] bg-[#F0F5FD] shadow-xs ring-2 ring-[#16337A]/20'
-                        : 'border-[#E2E8F0] bg-white hover:border-[#16337A]/50 hover:bg-blue-50/40'
+                        ? 'border-[#1C3C8C] bg-[#E8EEF9] shadow-xs ring-2 ring-[#1C3C8C]/20'
+                        : 'border-[#E4E0D6] bg-white hover:border-[#1C3C8C]/50 hover:bg-[#E8EEF9]/40'
                     } ${
                       isHovered
                         ? 'scale-[1.02] opacity-100 filter-none shadow-md z-10'
@@ -209,8 +210,8 @@ export function OutpatientAndConcerns() {
                     <span
                       className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums border transition-colors ${
                         isActive
-                          ? 'bg-[#16337A] text-white border-transparent shadow-xs'
-                          : 'bg-[#EEF4FF] text-[#16337A] border-[#D6E4FF] group-hover:border-[#16337A]'
+                          ? 'bg-[#1C3C8C] text-white border-transparent shadow-xs'
+                          : 'bg-[#E8EEF9] text-[#1C3C8C] border-[#C9D3EE] group-hover:border-[#1C3C8C]'
                       }`}
                     >
                       {step.num}
@@ -219,14 +220,14 @@ export function OutpatientAndConcerns() {
                     {/* Middle Content */}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#16337A] text-white">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1C3C8C] text-white">
                           {step.badge}
                         </span>
-                        <span className="text-sm sm:text-[15px] font-bold text-[#142D6B]">
+                        <span className="text-sm sm:text-[15px] font-bold text-[#0F1B3D]">
                           {step.title}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mt-1">
+                      <p className="text-xs sm:text-[13px] text-[#3E4A6B] leading-relaxed mt-1">
                         {step.desc}
                       </p>
                     </div>
@@ -235,8 +236,8 @@ export function OutpatientAndConcerns() {
                     <span
                       className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
                         isActive
-                          ? 'bg-[#16337A] text-white'
-                          : 'border border-[#CBD5E1] bg-[#F6F8FC] text-[#142D6B] group-hover:bg-[#16337A] group-hover:text-white'
+                          ? 'bg-[#1C3C8C] text-white'
+                          : 'border border-[#E4E0D6] bg-[#F6F3EC] text-[#0F1B3D] group-hover:bg-[#1C3C8C] group-hover:text-white'
                       }`}
                     >
                       <ArrowRight className="h-4 w-4" />
@@ -249,8 +250,8 @@ export function OutpatientAndConcerns() {
 
           {/* Right Column: Single Relevant Clinic Photo Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start w-full">
-            <div className="rounded-2xl border border-[#D8E1EE] bg-white shadow-sm overflow-hidden flex flex-col">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F5F9]">
+            <div className="rounded-2xl border border-[#E4E0D6] bg-white shadow-sm overflow-hidden flex flex-col">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E8EEF9]">
                 <img
                   key={activeStep.img}
                   src={activeStep.img}
@@ -261,25 +262,28 @@ export function OutpatientAndConcerns() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
-                <span className="absolute top-3 left-3 rounded-md bg-[#16337A] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
+                <span className="absolute top-3 left-3 rounded-md bg-[#1C3C8C] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
                   {activeStep.num} · {activeStep.badge}
                 </span>
               </div>
 
-              <div className="p-4 sm:p-5 flex flex-col gap-1.5 bg-white border-t border-[#E2E8F0]">
+              <div className="p-4 sm:p-5 flex flex-col gap-1.5 bg-white border-t border-[#E4E0D6]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#16337A]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1C3C8C]">
                     Inside our Bangalore clinic
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs text-[#52607A]">
-                    <MapPin className="h-3.5 w-3.5 text-[#16337A]" />
+                  <span className="inline-flex items-center gap-1 text-xs text-[#4A5470]">
+                    <MapPin className="h-3.5 w-3.5 text-[#1C3C8C]" />
                     {activeStep.location}
                   </span>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#142D6B]">
+                <h3
+                  className="text-base sm:text-lg font-semibold text-[#0F1B3D]"
+                  style={{ fontFamily: 'var(--font-heading)' }}
+                >
                   {activeStep.facilityLabel}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#3E4A6B] leading-relaxed">
                   {activeStep.caption}
                 </p>
               </div>
@@ -288,15 +292,15 @@ export function OutpatientAndConcerns() {
         </div>
       </div>
 
-      {/* Part B: Concerns We Treat — Clean 8-Box Light Grid */}
-      <div className="border-t border-[#E2E8F0] bg-white py-14 sm:py-16 mt-14 sm:mt-16">
+      {/* Part B: Concerns We Treat — Clean 8-Box Ice-Blue Grid */}
+      <div className="border-t border-[#E4E0D6] bg-[#E8EEF9] py-14 sm:py-16 mt-14 sm:mt-16">
         <div className="container max-w-[1180px]">
           <div className="max-w-2xl">
             <p className="go-eyebrow">Concerns We Treat</p>
             <h2 className="go-display-title">
               Concerns we treat at our best psychiatrist Hospital in Bangalore
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#475569]">
+            <p className="mt-3 text-[15px] leading-relaxed text-[#3E4A6B]">
               Each care plan that we look into starts with a basic progress plan — assessment
               leading to therapy, medication, or a mixture of both.
             </p>
@@ -308,18 +312,18 @@ export function OutpatientAndConcerns() {
               return (
                 <div
                   key={item.code}
-                  className="concerns-grid__card flex flex-col gap-2.5 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_2px_12px_rgba(20,45,107,0.04)] transition hover:border-[#142D6B]/30 hover:shadow-md"
+                  className="concerns-grid__card flex flex-col gap-2.5 rounded-2xl border border-[#DCE4F5] bg-white p-5 shadow-[0_2px_12px_rgba(15,27,61,0.04)] transition hover:border-[#1C3C8C]/35 hover:shadow-md"
                 >
                   <span
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] text-[#142D6B]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DCE4F5] bg-[#E8EEF9] text-[#1C3C8C]"
                     aria-hidden="true"
                   >
                     <Icon className="h-4 w-4" />
                   </span>
-                  <h3 className="concerns-grid__title text-[#142D6B]">
+                  <h3 className="concerns-grid__title text-[#0F1B3D]">
                     {item.title}
                   </h3>
-                  <p className="concerns-grid__desc text-[#475569]">
+                  <p className="concerns-grid__desc text-[#3E4A6B]">
                     {item.desc}
                   </p>
                 </div>
