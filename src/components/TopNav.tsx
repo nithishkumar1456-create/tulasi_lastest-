@@ -84,10 +84,13 @@ export function TopNav() {
             ))}
             <a
               href="#callback-form"
-              className="mt-1 inline-flex items-center justify-center rounded-full bg-[#1C3C8C] px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-1 inline-flex items-center justify-center rounded-full bg-[#1C3C8C] px-4 py-2.5 text-sm font-semibold !text-white"
+              style={{ color: '#FFFFFF' }}
               onClick={() => setMobileMenuOpen(false)}
             >
-              Book OPD Consultation
+              <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                Book OPD Consultation
+              </span>
             </a>
           </nav>
         </div>

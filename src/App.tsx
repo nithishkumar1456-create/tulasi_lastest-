@@ -117,30 +117,6 @@ export function App() {
 
       <SiteFooter />
       <FloatingSideActions />
-
-      {/* Mobile Sticky Bottom Bar (< 768px) */}
-      <div id="sticky-bar" className="sticky-bar" role="region" aria-label="Quick contact actions">
-        <a
-          href="tel:+917707070001"
-          data-config="phone-link"
-          data-conversion="call"
-          className="btn btn--primary"
-        >
-          <Phone className="h-4 w-4" />
-          <span>Call</span>
-        </a>
-        <a
-          href="https://wa.me/918800000255?text=Hi%2C%20I%20would%20like%20to%20book%20a%20psychiatry%20OPD%20appointment%20in%20Bangalore."
-          data-config="whatsapp-link"
-          data-conversion="whatsapp"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn--secondary"
-        >
-          <MessageCircle className="h-4 w-4 text-[#16845B]" />
-          <span>WhatsApp</span>
-        </a>
-      </div>
     </div>
   );
 }
