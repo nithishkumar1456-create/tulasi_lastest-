@@ -43,28 +43,28 @@ const FACILITY_PHOTOS = [
     label: 'Private consultation room',
     sublabel: 'Suite 101, JP Nagar',
     img: './assets/img/facility/consultation-room.jpg',
-    objectPosition: 'object-top',
+    objectPosition: 'object-[50%_20%]',
   },
   {
     id: 'opd-photo-2',
     label: 'Discreet clinic waiting area',
     sublabel: 'JP Nagar 4th Phase',
     img: './assets/img/facility/waiting-area.jpg',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_45%]',
   },
   {
     id: 'opd-photo-3',
     label: 'Family & caregiver lounge',
     sublabel: 'JP Nagar 4th Phase',
     img: './assets/img/facility/family-lounge.jpg',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_60%]',
   },
   {
     id: 'opd-photo-4',
     label: 'JP Nagar clinic entrance',
     sublabel: 'Opposite Clarence Public School',
     img: './assets/img/facility/clinic-entrance.jpg',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_55%]',
   },
 ];
 
@@ -164,36 +164,41 @@ export function OutpatientAndConcerns() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: 4 OPD Consultation Steps */}
-          <div className="lg:col-span-6 flex flex-col gap-3.5">
-            {OPD_STEPS.map((step) => (
-              <div
-                key={step.num}
-                className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(20,45,107,0.04)]"
-              >
-                <div className="flex items-start gap-3.5">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] border border-[#D6E4FF] text-xs font-bold text-[#16337A] tabular-nums">
-                    {step.num}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#16337A] text-white">
-                        {step.badge}
-                      </span>
-                      <h3 className="text-sm sm:text-base font-bold text-[#142D6B]">
-                        {step.title}
-                      </h3>
+          <div className="lg:col-span-6 flex flex-col">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#16337A] mb-3">
+              Consultation steps
+            </p>
+            <div className="flex flex-col gap-3.5">
+              {OPD_STEPS.map((step) => (
+                <div
+                  key={step.num}
+                  className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(20,45,107,0.04)]"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] border border-[#D6E4FF] text-xs font-bold text-[#16337A] tabular-nums">
+                      {step.num}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#16337A] text-white">
+                          {step.badge}
+                        </span>
+                        <h3 className="text-sm sm:text-base font-bold text-[#142D6B]">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="mt-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        {step.desc}
+                      </p>
                     </div>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
-                      {step.desc}
-                    </p>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Right Column: Facility Pictures with Labels */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 flex flex-col">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#16337A] mb-3">
               Inside our Bangalore clinic
             </p>
@@ -203,7 +208,7 @@ export function OutpatientAndConcerns() {
                   key={photo.id}
                   className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm flex flex-col"
                 >
-                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#F1F5F9]">
+                  <div className="aspect-[16/11] w-full overflow-hidden bg-[#F1F5F9]">
                     <img
                       src={photo.img}
                       alt={photo.label}
