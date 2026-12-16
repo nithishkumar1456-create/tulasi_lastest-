@@ -357,7 +357,7 @@ export function DoctorAndOpdSection() {
   return (
     <section
       id="doctor-heading"
-      className="bg-[#FAF8F5] border-b border-[#E2E8F0] py-14 sm:py-20"
+      className="bg-white border-b border-[#E2E8F0] py-14 sm:py-20"
       aria-labelledby="doctor-showcase-title"
     >
       {/* Anchor for any OPD timings links */}
