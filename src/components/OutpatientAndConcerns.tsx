@@ -21,7 +21,7 @@ const OPD_STEPS = [
     desc: 'You can connect with us through call, WhatsApp message or fill the form given below.',
     facilityLabel: 'JP Nagar clinic entrance',
     location: 'Opposite Clarence Public School',
-    caption: 'Step 1 — Book your slot: Visit us at 166, 4th Cross Road, opposite Clarence Public School, JP Nagar 4th Phase, or book an online slot.',
+    caption: 'Visit us at 166, 4th Cross Road, opposite Clarence Public School, JP Nagar 4th Phase, or book an online slot.',
     img: './assets/img/facility/clinic-entrance.jpg',
     objectPosition: 'object-[50%_55%]',
   },
@@ -33,7 +33,7 @@ const OPD_STEPS = [
     desc: 'Connect with our experts and discuss your issues and concerns through a proper detailed history in a private setting.',
     facilityLabel: 'Private consultation room',
     location: 'Suite 101, JP Nagar',
-    caption: 'Step 2 — Meet the expert: Private, sound-insulated consultation room for detailed psychiatric assessment with Dr. Anu Yadav.',
+    caption: 'Private, sound-insulated consultation room for detailed psychiatric assessment with Dr. Anu Yadav.',
     img: './assets/img/facility/consultation-room.jpg',
     objectPosition: 'object-[50%_60%]',
   },
@@ -45,7 +45,7 @@ const OPD_STEPS = [
     desc: 'Understand your options, how you will experience the treatment and build an agreeable personalised plan for your concerns.',
     facilityLabel: 'Discreet clinic waiting area',
     location: 'JP Nagar 4th Phase',
-    caption: 'Step 3 — Build a care plan: Calm, private clinic environment where we discuss diagnosis and build your personalised treatment plan.',
+    caption: 'Calm, private clinic environment where we discuss diagnosis and build your personalised treatment plan.',
     img: './assets/img/facility/waiting-area.jpg',
     objectPosition: 'object-[50%_45%]',
   },
@@ -57,7 +57,7 @@ const OPD_STEPS = [
     desc: 'Our team reviews progress with you and adjust the plan according to the progress and your goals.',
     facilityLabel: 'Family & caregiver lounge',
     location: 'JP Nagar 4th Phase',
-    caption: 'Step 4 — Follow up: Welcoming lounge for follow-up reviews, family support, and ongoing care adjustments.',
+    caption: 'Welcoming lounge for follow-up reviews, family support, and ongoing care adjustments.',
     img: './assets/img/facility/family-lounge.jpg',
     objectPosition: 'object-[50%_60%]',
   },
@@ -225,14 +225,9 @@ export function OutpatientAndConcerns() {
 
                     {/* Middle Content */}
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1C3C8C] text-white">
-                          {step.badge}
-                        </span>
-                        <span className="text-sm sm:text-[15px] font-bold text-[#0F1B3D]">
-                          {step.title}
-                        </span>
-                      </div>
+                      <span className="block text-sm sm:text-[15px] font-bold text-[#0F1B3D]">
+                        {step.title}
+                      </span>
                       <p className="text-xs sm:text-[13px] text-[#3E4A6B] leading-relaxed mt-1">
                         {step.desc}
                       </p>
@@ -269,7 +264,7 @@ export function OutpatientAndConcerns() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
                 <span className="absolute top-3 left-3 rounded-md bg-[#1C3C8C] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
-                  {activeStep.num} · {activeStep.badge}
+                  {activeStep.badge}
                 </span>
               </div>
 
