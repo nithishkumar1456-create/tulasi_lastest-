@@ -357,7 +357,7 @@ export function DoctorAndOpdSection() {
   return (
     <section
       id="doctor-heading"
-      className="bg-white border-b border-[#E4E0D6] py-14 sm:py-20"
+      className="bg-[#E8EEF9] border-b border-[#DCE4F5] py-14 sm:py-20"
       aria-labelledby="doctor-showcase-title"
     >
       {/* Anchor for any OPD timings links */}
@@ -383,7 +383,7 @@ export function DoctorAndOpdSection() {
           {DOCTORS.map((doctor) => (
             <article
               key={doctor.id}
-              className="rounded-2xl border border-[#E4E0D6] bg-white p-6 sm:p-7 shadow-[0_6px_28px_rgba(15,27,61,0.06)] flex flex-col sm:flex-row gap-6 items-start"
+              className="rounded-2xl border border-[#DCE4F5] bg-white p-6 sm:p-7 shadow-[0_6px_28px_rgba(15,27,61,0.06)] flex flex-col sm:flex-row gap-6 items-start"
             >
               {/* Doctor Portrait */}
               <div className="w-full sm:w-[170px] md:w-[185px] shrink-0 overflow-hidden rounded-xl bg-[#E8EEF9] aspect-[3/4]">
