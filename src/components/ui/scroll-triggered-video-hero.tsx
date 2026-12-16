@@ -6,7 +6,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export interface HeroChapter {
@@ -24,12 +24,20 @@ const HERO_CHAPTER = {
   id: '01',
   label: 'Hero Highlights',
   title: 'JP Nagar OPD',
-  subtitle: 'Enhance your well-being with our psychiatrist in Bangalore',
+  subtitle:
+    'Enhance your well-being with our psychiatrist in Bangalore services at JP Nagar clinic',
   videoUrl:
     './assets/aistudio/7200765-uhd_3840_2160_25fps_6b192ee5.mp4',
   fallbackUrl: './footer-background.mp4',
   description:
-    'Private, unhurried psychiatric consultations at JP Nagar 4th Phase or online. Dr. Anu Yadav evaluates adults, children, adolescents, and families—backed by Tulasi Healthcare’s 25+ years of clinical care.',
+    'Connect with Dr. Anu Yadav (MD psychiatry, holding nine years of experience) for a detailed assessment, diagnosis, medication, review, and follow up. She looks into all age groups and family concerns as well.',
+  bullets: [
+    'Monday to Saturday, 10:00 am to 5:00 pm',
+    '₹1,000 for a 20-minute consultation',
+    'Private, confidential consultations',
+  ],
+  footerNote:
+    'Part of Tulasi Healthcare, providing psychiatric care for 25+ years, with 225-bed hospitals in Delhi NCR.',
 };
 
 const NEXT_SECTION_CHAPTERS: HeroChapter[] = [
@@ -306,47 +314,63 @@ export default function ScrollTriggeredVideoHero({
               {HERO_CHAPTER.description}
             </p>
 
-            <div className="mt-5 pt-4 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {HERO_HIGHLIGHTS.map((item) => (
-                <div key={item.value}>
-                  <p className="hero-scroll__metric-val text-sm sm:text-base font-bold text-white tabular-nums">
-                    {item.isFee ? (
-                      <>
-                        ₹<span data-config="fee">1,000</span>
-                      </>
-                    ) : (
-                      item.value
-                    )}
-                  </p>
-                  <p className="hero-scroll__metric-lbl text-xs text-[#C7DCFF] mt-0.5 leading-snug">
-                    {item.label}
-                  </p>
-                </div>
+            <ul className="mt-5 pt-4 border-t border-white/15 flex flex-col gap-2.5 text-sm sm:text-base text-white">
+              {HERO_CHAPTER.bullets.map((bullet) => (
+                <li key={bullet} className="flex items-center gap-2.5">
+                  <Check className="h-4 w-4 shrink-0 text-[#C7DCFF]" aria-hidden="true" />
+                  <span>{bullet}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </motion.div>
 
           <motion.div
             variants={fadeIn}
-            className="mt-7 flex flex-wrap items-center gap-3"
+            className="mt-6 flex flex-wrap items-center gap-3"
           >
-            <button
-              type="button"
-              onClick={scrollToDoctor}
-              className="hero-scroll__explore group inline-flex items-center gap-3 text-white font-semibold cursor-pointer pl-1"
+            <a
+              href="#callback-form"
+              className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm sm:text-base font-semibold !text-[#1C3C8C] shadow-md transition hover:bg-[#E8EEF9]"
+              style={{ color: '#1C3C8C' }}
             >
-              <span className="relative h-11 w-11 rounded-full border border-white/35 flex items-center justify-center overflow-hidden">
-                <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                <ChevronRight
-                  size={18}
-                  className="relative z-10 group-hover:text-[#142D6B] transition-colors duration-300"
-                />
+              <span className="!text-[#1C3C8C]" style={{ color: '#1C3C8C' }}>
+                Request appointment
               </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E6EEF9]">
-                Meet Dr. Anu Yadav
+            </a>
+
+            <a
+              href="tel:+917707070001"
+              data-config="phone-link"
+              data-conversion="call"
+              className="inline-flex items-center justify-center rounded-xl border border-white/60 bg-white/10 px-5 py-3 text-sm sm:text-base font-semibold !text-white backdrop-blur-xs transition hover:bg-white/20"
+              style={{ color: '#FFFFFF' }}
+            >
+              <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                Call <span data-config="phone-display">+91 77070 70001</span>
               </span>
-            </button>
+            </a>
+
+            <a
+              href="https://wa.me/918800000255?text=Hi%2C%20I%20would%20like%20to%20book%20a%20psychiatry%20OPD%20appointment%20in%20Bangalore."
+              data-config="whatsapp-link"
+              data-conversion="whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl border border-white/60 bg-white/10 px-5 py-3 text-sm sm:text-base font-semibold !text-white backdrop-blur-xs transition hover:bg-white/20"
+              style={{ color: '#FFFFFF' }}
+            >
+              <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                WhatsApp us
+              </span>
+            </a>
           </motion.div>
+
+          <motion.p
+            variants={fadeIn}
+            className="mt-5 max-w-xl text-xs sm:text-sm text-[#DCE4F8] leading-relaxed"
+          >
+            {HERO_CHAPTER.footerNote}
+          </motion.p>
         </motion.div>
       </div>
     </div>
