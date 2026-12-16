@@ -67,61 +67,53 @@ const HERO_HIGHLIGHTS = [
 
 interface DoctorProfile {
   id: string;
-  eyebrow: string;
   name: string;
   role: string;
   credentials: string;
   image?: string;
   imageAlt: string;
-  initials: string;
-  pills: { label: string; className: string }[];
-  schedules: { days: string; hours: string }[];
+  pills: string[];
+  details: { label: string; value: string }[];
   ctaLabel: string;
 }
 
 const DOCTORS: DoctorProfile[] = [
   {
     id: 'dr-anu-yadav',
-    eyebrow: 'Your psychiatrist at the Bangalore OPD',
     name: 'Dr. Anu Yadav',
     role: 'Consultant Psychiatrist · 9+ years of experience',
     credentials: 'MBBS, MD Psychiatry',
     image: './assets/aistudio/dr-anu_4e8b1617.jpg',
     imageAlt: 'Dr. Anu Yadav, Consultant Psychiatrist at Tulasi Healthcare Bangalore',
-    initials: 'AY',
     pills: [
-      { label: 'Anxiety', className: 'bg-[#EEF4FF] border-[#D6E4FF] text-[#1D4ED8]' },
-      { label: 'OCD', className: 'bg-[#F5F0FF] border-[#E4D9FF] text-[#6D28D9]' },
-      { label: 'Phobias', className: 'bg-[#ECFDF5] border-[#C6F6D5] text-[#15803D]' },
-      { label: 'Psychotic Disorders', className: 'bg-[#FFF7ED] border-[#FED7AA] text-[#C2410C]' },
-      { label: 'ADHD', className: 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]' },
-      { label: 'Autism Spectrum Disorder', className: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0F766E]' },
+      'Anxiety',
+      'OCD',
+      'Phobias',
+      'Psychotic disorders',
+      'ADHD',
+      'Autism spectrum disorder',
     ],
-    schedules: [
-      { days: 'Monday, Wednesday & Friday', hours: '3:00 PM – 7:00 PM' },
-      { days: 'Tuesday, Thursday & Saturday', hours: '11:00 AM – 2:00 PM' },
+    details: [
+      { label: 'Mon, Wed, Fri', value: '3:00 pm to 7:00 pm' },
+      { label: 'Tue, Thu, Sat', value: '11:00 am to 2:00 pm' },
     ],
     ctaLabel: 'Book with Dr. Anu Yadav',
   },
   {
     id: 'dr-chaitanya',
-    eyebrow: 'Online & Kannada-speaking Psychiatrist',
     name: 'Dr. Chaitanya',
-    role: 'Consultant Psychiatrist · Speaks Kannada & English',
-    credentials: 'MBBS, MD Psychiatry · Online Video & Clinic OPD',
+    role: 'Consultant Psychiatrist',
+    credentials: 'MBBS, MD Psychiatry',
     imageAlt: 'Dr. Chaitanya, Consultant Psychiatrist at Tulasi Healthcare Bangalore',
-    initials: 'DC',
     pills: [
-      { label: 'Kannada Consultations', className: 'bg-[#EEF4FF] border-[#D6E4FF] text-[#1D4ED8]' },
-      { label: 'Online Video OPD', className: 'bg-[#ECFDF5] border-[#C6F6D5] text-[#15803D]' },
-      { label: 'Depression & Mood', className: 'bg-[#F5F0FF] border-[#E4D9FF] text-[#6D28D9]' },
-      { label: 'Anxiety & Stress', className: 'bg-[#FFF7ED] border-[#FED7AA] text-[#C2410C]' },
-      { label: 'Sleep Disorders', className: 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]' },
-      { label: 'Adult Psychiatry', className: 'bg-[#F0FDFA] border-[#CCFBF1] text-[#0F766E]' },
+      'Depression and mood',
+      'Anxiety and stress',
+      'Sleep disorders',
+      'Adult psychiatry',
     ],
-    schedules: [
-      { days: 'Online Video OPD', hours: 'Mon – Sat · By Appointment' },
-      { days: 'Languages Spoken', hours: 'Kannada, English & Hindi' },
+    details: [
+      { label: 'Speaks', value: 'Kannada, English and Hindi' },
+      { label: 'Mon – Sat', value: 'By appointment, online video or clinic' },
     ],
     ctaLabel: 'Book with Dr. Chaitanya',
   },
@@ -365,125 +357,104 @@ export function DoctorAndOpdSection() {
   return (
     <section
       id="doctor-heading"
-      className="bg-white border-b border-[#E2E8F0]"
+      className="bg-[#FAF8F5] border-b border-[#E2E8F0] py-14 sm:py-20"
       aria-labelledby="doctor-showcase-title"
     >
       {/* Anchor for any OPD timings links */}
       <div id="opd-timings" className="sr-only" aria-hidden="true" />
 
-      {/* Main Doctor Profiles & OPD Schedule */}
-      <div className="container max-w-[1180px] divide-y divide-[#E2E8F0]">
-        {DOCTORS.map((doctor, index) => (
-          <div
-            key={doctor.id}
-            className="py-14 sm:py-18 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+      <div className="container max-w-[1180px]">
+        {/* Section Header */}
+        <div className="mb-8 sm:mb-10 max-w-2xl">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
+            Your psychiatrists
+          </p>
+          <h2
+            id="doctor-showcase-title"
+            className="mt-2 text-3xl sm:text-4xl font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
           >
-            {/* Photo Column (Left for index 0, Right for index 1) */}
-            <div
-              className={cn(
-                'lg:col-span-4 flex justify-center',
-                index % 2 === 1
-                  ? 'lg:order-2 lg:justify-end'
-                  : 'lg:order-1 lg:justify-start'
-              )}
+            Two consultant psychiatrists, at the clinic and online
+          </h2>
+        </div>
+
+        {/* Two Side-by-Side Doctor Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          {DOCTORS.map((doctor) => (
+            <article
+              key={doctor.id}
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7 shadow-[0_6px_28px_rgba(20,45,107,0.06)] flex flex-col sm:flex-row gap-6 items-start"
             >
-              <div className="w-full max-w-[360px] overflow-hidden rounded-2xl shadow-[0_20px_50px_-12px_rgba(20,45,107,0.22)] bg-white">
+              {/* Doctor Portrait */}
+              <div className="w-full sm:w-[170px] md:w-[185px] shrink-0 overflow-hidden rounded-xl bg-[#E5ECFA] aspect-[3/4]">
                 {doctor.image ? (
                   <img
                     src={doctor.image}
                     alt={doctor.imageAlt}
-                    className="w-full aspect-square object-cover object-top block"
+                    style={{ width: '100%', height: '100%' }}
+                    className="!h-full !w-full object-cover object-top block"
                     loading="eager"
                   />
                 ) : (
-                  <div className="w-full aspect-square bg-gradient-to-br from-[#EEF4FF] via-[#F8FAFC] to-[#E2E8F0] flex flex-col items-center justify-center p-8 text-center">
-                    <div className="h-24 w-24 rounded-full bg-[#14357A] text-white flex items-center justify-center text-3xl font-bold tracking-tight shadow-md">
-                      {doctor.initials}
-                    </div>
-                    <p className="mt-4 text-lg font-bold text-[#14357A]">
-                      {doctor.name}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-[#475569]">
-                      Kannada · Online &amp; Clinic OPD
-                    </p>
+                  <div className="h-full w-full flex items-center justify-center p-4 text-center">
+                    <span className="text-xs font-medium text-[#334155]">
+                      Photo: {doctor.name}
+                    </span>
                   </div>
                 )}
               </div>
-            </div>
 
-            {/* Details Column: Specialisations, Timings & CTA */}
-            <div
-              className={cn(
-                'lg:col-span-8 flex flex-col items-start',
-                index % 2 === 1 ? 'lg:order-1' : 'lg:order-2'
-              )}
-            >
-              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
-                {doctor.eyebrow}
-              </p>
+              {/* Doctor Content */}
+              <div className="min-w-0 flex-1 flex flex-col items-start h-full">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#14357A] tracking-[-0.015em] leading-snug">
+                  {doctor.name}
+                </h3>
+                <p className="mt-1 text-xs sm:text-[13px] font-medium text-[#334155] leading-snug">
+                  {doctor.role}
+                </p>
+                <p className="mt-0.5 text-xs text-[#64748B]">
+                  {doctor.credentials}
+                </p>
 
-              <h2
-                id={index === 0 ? 'doctor-showcase-title' : undefined}
-                className="mt-2 text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#14357A] tracking-[-0.02em] leading-[1.15]"
-              >
-                {doctor.name}
-              </h2>
+                {/* Specialisation Pills */}
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                  {doctor.pills.map((pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-full border border-[#DCE7FA] bg-[#EEF4FF] px-3 py-1 text-[11px] sm:text-xs font-medium text-[#1E3A8A]"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
 
-              <p className="mt-2 text-base sm:text-[17px] font-semibold text-[#334155]">
-                {doctor.role}
-              </p>
-
-              <p className="mt-2 text-sm text-[#64748B]">
-                {doctor.credentials}
-              </p>
-
-              {/* Specialisation Pills */}
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                {doctor.pills.map((pill) => (
-                  <span
-                    key={pill.label}
-                    className={cn(
-                      'rounded-full border px-3.5 py-1 text-xs sm:text-[13px] font-medium',
-                      pill.className
-                    )}
-                  >
-                    {pill.label}
-                  </span>
-                ))}
-              </div>
-
-              {/* OPD Schedule Cards */}
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-[660px]">
-                {doctor.schedules.map((slot) => (
-                  <div
-                    key={slot.days}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4"
-                  >
-                    <p className="text-sm font-semibold text-[#1E3A8A]">
-                      {slot.days}
+                {/* Timings / Languages */}
+                <div className="mt-4 space-y-1.5 text-xs sm:text-[13px] text-[#475569]">
+                  {doctor.details.map((item) => (
+                    <p key={item.label} className="leading-snug">
+                      <strong className="font-semibold text-[#142D6B]">
+                        {item.label}
+                      </strong>{' '}
+                      · {item.value}
                     </p>
-                    <p className="mt-1.5 text-sm sm:text-[15px] font-bold text-[#15803D] tabular-nums">
-                      {slot.hours}
-                    </p>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              {/* Primary CTA */}
-              <div className="mt-6">
-                <a
-                  href="#callback-form"
-                  className="inline-flex items-center justify-center rounded-lg bg-[#1A3B84] px-6 py-3.5 text-sm sm:text-[15px] font-semibold !text-white shadow-sm transition-colors hover:bg-[#142D6B]"
-                  style={{ color: '#FFFFFF' }}
-                >
-                  <span className="!text-white" style={{ color: '#FFFFFF' }}>
-                    {doctor.ctaLabel}
-                  </span>
-                </a>
+                {/* Primary CTA */}
+                <div className="mt-5 pt-1">
+                  <a
+                    href="#callback-form"
+                    className="inline-flex items-center justify-center rounded-lg bg-[#1A3B84] px-5 py-2.5 text-xs sm:text-sm font-semibold !text-white shadow-xs transition-colors hover:bg-[#142D6B]"
+                    style={{ color: '#FFFFFF' }}
+                  >
+                    <span className="!text-white" style={{ color: '#FFFFFF' }}>
+                      {doctor.ctaLabel}
+                    </span>
+                  </a>
+                </div>
               </div>
-            </div>
-          </div>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
