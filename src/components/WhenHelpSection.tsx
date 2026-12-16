@@ -82,7 +82,7 @@ export function WhenHelpSection() {
                   isHovered
                     ? 'scale-[1.03] z-20 opacity-100 filter-none shadow-2xl ring-2 ring-white/50'
                     : isOther
-                    ? 'scale-[0.97] opacity-40 blur-[4px] filter'
+                    ? 'scale-[0.99] opacity-80'
                     : 'scale-100 opacity-100 filter-none shadow-md'
                 }`}
               >
