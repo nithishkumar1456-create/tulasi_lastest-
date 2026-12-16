@@ -26,8 +26,7 @@ const HERO_CHAPTER = {
   title: 'JP Nagar OPD',
   subtitle:
     'Enhance your well-being with our psychiatrist in Bangalore services at JP Nagar clinic',
-  videoUrl:
-    './assets/aistudio/7200765-uhd_3840_2160_25fps_6b192ee5.mp4',
+  videoUrl: './assets/hero-bg.mp4',
   fallbackUrl: './footer-background.mp4',
   description:
     'Connect with Dr. Anu Yadav (MD psychiatry, holding nine years of experience) for a detailed assessment, diagnosis, medication, review, and follow up. She looks into all age groups and family concerns as well.',
