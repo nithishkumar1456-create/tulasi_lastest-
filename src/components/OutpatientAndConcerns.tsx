@@ -170,7 +170,7 @@ export function OutpatientAndConcerns() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#1C3C8C]">
                 OPD Consultation Steps (4)
               </span>
-              <span className="text-xs text-[#4A5470]">Click a step to view clinic photo</span>
+              <span className="text-xs text-[#4A5470]">Hover or click a step to view clinic photo</span>
             </div>
 
             <div
@@ -191,8 +191,14 @@ export function OutpatientAndConcerns() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveIdx(idx)}
-                    onMouseEnter={() => setHoveredIdx(idx)}
-                    onFocus={() => setHoveredIdx(idx)}
+                    onMouseEnter={() => {
+                      setActiveIdx(idx);
+                      setHoveredIdx(idx);
+                    }}
+                    onFocus={() => {
+                      setActiveIdx(idx);
+                      setHoveredIdx(idx);
+                    }}
                     onBlur={() => setHoveredIdx(null)}
                     className={`group relative flex items-center gap-3.5 rounded-xl border p-3.5 sm:p-4 text-left transition-all duration-200 cursor-pointer ${
                       isActive
@@ -200,10 +206,10 @@ export function OutpatientAndConcerns() {
                         : 'border-[#E4E0D6] bg-white hover:border-[#1C3C8C]/50 hover:bg-[#E8EEF9]/40'
                     } ${
                       isHovered
-                        ? 'scale-[1.02] opacity-100 filter-none shadow-md z-10'
+                        ? 'scale-[1.01] opacity-100 shadow-md z-10'
                         : isOther
-                        ? 'scale-[0.98] opacity-40 blur-[4px] filter'
-                        : 'scale-100 opacity-100 filter-none'
+                        ? 'opacity-80'
+                        : 'opacity-100'
                     }`}
                   >
                     {/* Number Badge */}
