@@ -5,7 +5,7 @@ export function SiteFooter() {
   return (
     <footer
       id="site-footer-root"
-      className="border-t border-white/15 bg-[#0F1B3D] !text-white"
+      className="hidden md:block border-t border-white/15 bg-[#0F1B3D] !text-white"
       style={{ backgroundColor: '#0F1B3D', color: '#FFFFFF' }}
       role="contentinfo"
     >
