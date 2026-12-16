@@ -259,7 +259,7 @@ export default function ScrollTriggeredVideoHero({
   return (
     <div
       className={cn(
-        'hero-scroll-root relative min-h-[calc(100dvh-64px)] w-full overflow-hidden bg-black',
+        'hero-scroll-root relative min-h-0 lg:min-h-[calc(100dvh-64px)] w-full overflow-hidden bg-black',
         className
       )}
     >
@@ -289,20 +289,20 @@ export default function ScrollTriggeredVideoHero({
       </div>
 
       {/* Hero Foreground Content */}
-      <div className="relative z-30 flex min-h-[calc(100dvh-64px)] w-full items-center py-14 sm:py-16">
+      <div className="relative z-30 flex min-h-0 lg:min-h-[calc(100dvh-64px)] w-full items-center py-10 sm:py-16">
         <div className="container max-w-[1180px]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
             <motion.div
               variants={textContainer}
               initial="hidden"
               animate="visible"
               className="lg:col-span-7 w-full"
             >
-              <div className="overflow-hidden py-1 mb-5">
+              <div className="overflow-hidden py-1 mb-4 sm:mb-5">
                 <motion.h1
                   id="hero-main-heading"
                   variants={textReveal}
-                  className="hero-scroll__h1 text-3xl sm:text-5xl lg:text-[3.1rem] font-semibold text-white tracking-[-0.02em] leading-[1.08] text-balance"
+                  className="hero-scroll__h1 text-[1.85rem] sm:text-5xl lg:text-[3.1rem] font-semibold text-white tracking-[-0.02em] leading-[1.12] sm:leading-[1.08] text-balance"
                   style={{ fontFamily: 'var(--font-heading)' }}
                 >
                   {HERO_CHAPTER.subtitle}
@@ -412,12 +412,12 @@ export function DoctorAndOpdSection() {
     <>
       {/* Quick Facts Strip Below Hero */}
       <section className="bg-white border-b border-[#E4E0D6]" aria-label="OPD quick facts">
-        <div className="container max-w-[1180px] py-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="container max-w-[1180px] py-6 sm:py-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
             {QUICK_FACTS.map((fact) => (
               <div key={fact.title}>
                 <p
-                  className="text-2xl sm:text-[26px] font-medium leading-[1.15] text-[#0F1B3D] tabular-nums"
+                  className="text-xl sm:text-[26px] font-medium leading-[1.15] text-[#0F1B3D] tabular-nums"
                   style={{ fontFamily: 'var(--font-heading)' }}
                 >
                   {fact.isFee ? (
@@ -428,7 +428,7 @@ export function DoctorAndOpdSection() {
                     fact.title
                   )}
                 </p>
-                <p className="mt-1.5 text-sm sm:text-[15px] leading-snug text-[#4A5470]">
+                <p className="mt-1 sm:mt-1.5 text-xs sm:text-[15px] leading-snug text-[#4A5470]">
                   {fact.subtitle}
                 </p>
               </div>
@@ -439,7 +439,7 @@ export function DoctorAndOpdSection() {
 
       <section
         id="doctor-heading"
-        className="bg-[#E8EEF9] border-b border-[#DCE4F5] py-14 sm:py-20"
+        className="bg-[#E8EEF9] border-b border-[#DCE4F5] py-10 sm:py-20"
         aria-labelledby="doctor-showcase-title"
       >
       {/* Anchor for any OPD timings links */}
@@ -447,13 +447,13 @@ export function DoctorAndOpdSection() {
 
       <div className="container max-w-[1180px]">
         {/* Section Header */}
-        <div className="mb-8 sm:mb-10 max-w-2xl">
+        <div className="mb-6 sm:mb-10 max-w-2xl">
           <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1C3C8C]">
             Your psychiatrists
           </p>
           <h2
             id="doctor-showcase-title"
-            className="mt-2 text-3xl sm:text-4xl font-semibold text-[#0F1B3D] tracking-[-0.02em] leading-[1.15]"
+            className="mt-2 text-2xl sm:text-4xl font-semibold text-[#0F1B3D] tracking-[-0.02em] leading-[1.15]"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
             Two consultant psychiatrists, at the clinic and online
@@ -461,14 +461,14 @@ export function DoctorAndOpdSection() {
         </div>
 
         {/* Two Side-by-Side Doctor Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
           {DOCTORS.map((doctor) => (
             <article
               key={doctor.id}
-              className="rounded-2xl border border-[#DCE4F5] bg-white p-6 sm:p-7 shadow-[0_6px_28px_rgba(15,27,61,0.06)] flex flex-col sm:flex-row gap-6 items-start"
+              className="rounded-2xl border border-[#DCE4F5] bg-white p-5 sm:p-7 shadow-[0_6px_28px_rgba(15,27,61,0.06)] flex flex-col sm:flex-row gap-5 sm:gap-6 items-start"
             >
               {/* Doctor Portrait */}
-              <div className="w-full sm:w-[170px] md:w-[185px] shrink-0 overflow-hidden rounded-xl bg-[#E8EEF9] aspect-[3/4]">
+              <div className="w-full max-w-[220px] mx-auto sm:mx-0 sm:w-[170px] md:w-[185px] shrink-0 overflow-hidden rounded-xl bg-[#E8EEF9] aspect-[3/4]">
                 {doctor.image ? (
                   <img
                     src={doctor.image}

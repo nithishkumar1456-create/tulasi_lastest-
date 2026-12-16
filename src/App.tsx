@@ -5,10 +5,7 @@ import { CoverBleedHero } from './components/CoverBleedHero';
 import { DoctorAndOpdSection } from './components/ui/scroll-triggered-video-hero';
 import { OutpatientAndConcerns } from './components/OutpatientAndConcerns';
 import { WhenHelpSection } from './components/WhenHelpSection';
-import {
-  ComparisonSection,
-  RecognitionSection,
-} from './components/ComparisonRecognitionLocation';
+import { RecognitionSection } from './components/ComparisonRecognitionLocation';
 import { FaqSection } from './components/FaqSection';
 import { SiteFooter } from './components/SiteFooter';
 import { FloatingSideActions } from './components/FloatingSideActions';
@@ -44,7 +41,6 @@ export function App() {
         <DoctorAndOpdSection />
         <OutpatientAndConcerns />
         <WhenHelpSection />
-        <ComparisonSection />
         <RecognitionSection />
         <FaqSection />
 
