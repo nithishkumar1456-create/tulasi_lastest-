@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
+  ArrowRight,
   CloudRain,
   Wind,
   Repeat,
@@ -8,63 +9,57 @@ import {
   Brain,
   Baby,
   HeartHandshake,
+  MapPin,
 } from 'lucide-react';
 
 const OPD_STEPS = [
   {
+    id: 'opd-step-1',
     num: '01',
     badge: 'Step 1',
     title: 'Book your slot',
     desc: 'You can connect with us through call, WhatsApp message or fill the form given below.',
+    facilityLabel: 'JP Nagar clinic entrance',
+    location: 'Opposite Clarence Public School',
+    caption: 'Step 1 — Book your slot: Visit us at 166, 4th Cross Road, opposite Clarence Public School, JP Nagar 4th Phase, or book an online slot.',
+    img: './assets/img/facility/clinic-entrance.jpg',
+    objectPosition: 'object-[50%_55%]',
   },
   {
+    id: 'opd-step-2',
     num: '02',
     badge: 'Step 2',
     title: 'Meet the expert',
     desc: 'Connect with our experts and discuss your issues and concerns through a proper detailed history in a private setting.',
-  },
-  {
-    num: '03',
-    badge: 'Step 3',
-    title: 'Build a care plan',
-    desc: 'Understand your options, how you will experience the treatment and build an agreeable personalised plan for your concerns.',
-  },
-  {
-    num: '04',
-    badge: 'Step 4',
-    title: 'Follow up',
-    desc: 'Our team reviews progress with you and adjust the plan according to the progress and your goals.',
-  },
-];
-
-const FACILITY_PHOTOS = [
-  {
-    id: 'opd-photo-1',
-    label: 'Private consultation room',
-    sublabel: 'Suite 101, JP Nagar',
+    facilityLabel: 'Private consultation room',
+    location: 'Suite 101, JP Nagar',
+    caption: 'Step 2 — Meet the expert: Private, sound-insulated consultation room for detailed psychiatric assessment with Dr. Anu Yadav.',
     img: './assets/img/facility/consultation-room.jpg',
     objectPosition: 'object-[50%_60%]',
   },
   {
-    id: 'opd-photo-2',
-    label: 'Discreet clinic waiting area',
-    sublabel: 'JP Nagar 4th Phase',
+    id: 'opd-step-3',
+    num: '03',
+    badge: 'Step 3',
+    title: 'Build a care plan',
+    desc: 'Understand your options, how you will experience the treatment and build an agreeable personalised plan for your concerns.',
+    facilityLabel: 'Discreet clinic waiting area',
+    location: 'JP Nagar 4th Phase',
+    caption: 'Step 3 — Build a care plan: Calm, private clinic environment where we discuss diagnosis and build your personalised treatment plan.',
     img: './assets/img/facility/waiting-area.jpg',
     objectPosition: 'object-[50%_45%]',
   },
   {
-    id: 'opd-photo-3',
-    label: 'Family & caregiver lounge',
-    sublabel: 'JP Nagar 4th Phase',
+    id: 'opd-step-4',
+    num: '04',
+    badge: 'Step 4',
+    title: 'Follow up',
+    desc: 'Our team reviews progress with you and adjust the plan according to the progress and your goals.',
+    facilityLabel: 'Family & caregiver lounge',
+    location: 'JP Nagar 4th Phase',
+    caption: 'Step 4 — Follow up: Welcoming lounge for follow-up reviews, family support, and ongoing care adjustments.',
     img: './assets/img/facility/family-lounge.jpg',
     objectPosition: 'object-[50%_60%]',
-  },
-  {
-    id: 'opd-photo-4',
-    label: 'JP Nagar clinic entrance',
-    sublabel: 'Opposite Clarence Public School',
-    img: './assets/img/facility/clinic-entrance.jpg',
-    objectPosition: 'object-[50%_55%]',
   },
 ];
 
@@ -144,6 +139,11 @@ const CONCERNS = [
 ];
 
 export function OutpatientAndConcerns() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  const activeStep = OPD_STEPS[activeIdx] || OPD_STEPS[0];
+
   return (
     <section id="conditions" className="go-services" aria-labelledby="outpatient-heading">
       <div className="container max-w-[1180px]">
@@ -158,75 +158,131 @@ export function OutpatientAndConcerns() {
             Your OPD visit — what to expect?
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#475569] leading-relaxed">
-            Four structured consultation steps and a look inside our JP Nagar clinic.
+            Four structured consultation steps. Click any step to view the corresponding clinic space on the right.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: 4 OPD Consultation Steps */}
-          <div className="lg:col-span-6 flex flex-col">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#16337A] mb-3">
-              Consultation steps
-            </p>
-            <div className="flex flex-col gap-3.5">
-              {OPD_STEPS.map((step) => (
-                <div
-                  key={step.num}
-                  className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(20,45,107,0.04)]"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] border border-[#D6E4FF] text-xs font-bold text-[#16337A] tabular-nums">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left Column: 4 Interactive OPD Steps */}
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="mb-2.5 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#16337A]">
+                OPD Consultation Steps (4)
+              </span>
+              <span className="text-xs text-[#64748B]">Click a step to view clinic photo</span>
+            </div>
+
+            <div
+              className="flex flex-col gap-3"
+              role="tablist"
+              aria-label="OPD Consultation Steps"
+              onMouseLeave={() => setHoveredIdx(null)}
+            >
+              {OPD_STEPS.map((step, idx) => {
+                const isActive = idx === activeIdx;
+                const isHovered = hoveredIdx === idx;
+                const isOther = hoveredIdx !== null && hoveredIdx !== idx;
+
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIdx(idx)}
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onFocus={() => setHoveredIdx(idx)}
+                    onBlur={() => setHoveredIdx(null)}
+                    className={`group relative flex items-center gap-3.5 rounded-xl border p-3.5 sm:p-4 text-left transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? 'border-[#16337A] bg-[#F0F5FD] shadow-xs ring-2 ring-[#16337A]/20'
+                        : 'border-[#E2E8F0] bg-white hover:border-[#16337A]/50 hover:bg-blue-50/40'
+                    } ${
+                      isHovered
+                        ? 'scale-[1.01] opacity-100 filter-none shadow-md z-10'
+                        : isOther
+                        ? 'opacity-65'
+                        : 'opacity-100'
+                    }`}
+                  >
+                    {/* Number Badge */}
+                    <span
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold tabular-nums border transition-colors ${
+                        isActive
+                          ? 'bg-[#16337A] text-white border-transparent shadow-xs'
+                          : 'bg-[#EEF4FF] text-[#16337A] border-[#D6E4FF] group-hover:border-[#16337A]'
+                      }`}
+                    >
                       {step.num}
                     </span>
+
+                    {/* Middle Content */}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#16337A] text-white">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#16337A] text-white">
                           {step.badge}
                         </span>
-                        <h3 className="text-sm sm:text-base font-bold text-[#142D6B]">
+                        <span className="text-sm sm:text-[15px] font-bold text-[#142D6B]">
                           {step.title}
-                        </h3>
+                        </span>
                       </div>
-                      <p className="mt-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mt-1">
                         {step.desc}
                       </p>
                     </div>
-                  </div>
-                </div>
-              ))}
+
+                    {/* Right Arrow */}
+                    <span
+                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                        isActive
+                          ? 'bg-[#16337A] text-white'
+                          : 'border border-[#CBD5E1] bg-[#F6F8FC] text-[#142D6B] group-hover:bg-[#16337A] group-hover:text-white'
+                      }`}
+                    >
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Column: Facility Pictures with Labels */}
-          <div className="lg:col-span-6 flex flex-col">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#16337A] mb-3">
-              Inside our Bangalore clinic
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {FACILITY_PHOTOS.map((photo) => (
-                <figure
-                  key={photo.id}
-                  className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm flex flex-col"
-                >
-                  <div className="aspect-[16/11] w-full overflow-hidden bg-[#F1F5F9]">
-                    <img
-                      src={photo.img}
-                      alt={photo.label}
-                      loading="lazy"
-                      style={{ width: '100%', height: '100%' }}
-                      className={`!h-full !w-full object-cover block ${photo.objectPosition}`}
-                    />
-                  </div>
-                  <figcaption className="px-3.5 py-2.5 border-t border-[#E2E8F0] bg-white">
-                    <p className="text-xs sm:text-sm font-bold text-[#142D6B]">
-                      {photo.label}
-                    </p>
-                    <p className="text-[11px] text-[#64748B] mt-0.5">
-                      {photo.sublabel}
-                    </p>
-                  </figcaption>
-                </figure>
-              ))}
+          {/* Right Column: Single Relevant Clinic Photo Card */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start w-full">
+            <div className="rounded-2xl border border-[#D8E1EE] bg-white shadow-sm overflow-hidden flex flex-col">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F5F9]">
+                <img
+                  key={activeStep.img}
+                  src={activeStep.img}
+                  alt={activeStep.facilityLabel}
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%' }}
+                  className={`!h-full !w-full object-cover block ${activeStep.objectPosition}`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+
+                <span className="absolute top-3 left-3 rounded-md bg-[#16337A] px-2.5 py-1 text-xs font-bold text-white shadow-sm">
+                  {activeStep.num} · {activeStep.badge}
+                </span>
+              </div>
+
+              <div className="p-4 sm:p-5 flex flex-col gap-1.5 bg-white border-t border-[#E2E8F0]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#16337A]">
+                    Inside our Bangalore clinic
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs text-[#52607A]">
+                    <MapPin className="h-3.5 w-3.5 text-[#16337A]" />
+                    {activeStep.location}
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-[#142D6B]">
+                  {activeStep.facilityLabel}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  {activeStep.caption}
+                </p>
+              </div>
             </div>
           </div>
         </div>
