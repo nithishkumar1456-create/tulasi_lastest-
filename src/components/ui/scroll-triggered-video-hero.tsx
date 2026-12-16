@@ -302,7 +302,8 @@ export default function ScrollTriggeredVideoHero({
                 <motion.h1
                   id="hero-main-heading"
                   variants={textReveal}
-                  className="hero-scroll__h1 text-3xl sm:text-5xl lg:text-[3.1rem] font-bold text-white tracking-[-0.03em] leading-[1.08] text-balance"
+                  className="hero-scroll__h1 text-3xl sm:text-5xl lg:text-[3.1rem] font-semibold text-white tracking-[-0.02em] leading-[1.08] text-balance"
+                  style={{ fontFamily: 'var(--font-heading)' }}
                 >
                   {HERO_CHAPTER.subtitle}
                 </motion.h1>

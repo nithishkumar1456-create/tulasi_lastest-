@@ -1,16 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f8fc;
-  --foreground: #16213e;
+  --background: #f6f3ec;
+  --foreground: #0f1b3d;
   --card: #ffffff;
-  --card-foreground: #16213e;
+  --card-foreground: #0f1b3d;
   --primary: #1c3c8c;
   --primary-foreground: #ffffff;
-  --muted: #52607a;
-  --surface-muted: #e6eef9;
-  --muted-foreground: #52607a;
-  --border: #d8e1ee;
+  --muted: #4a5470;
+  --surface-muted: #e8eef9;
+  --muted-foreground: #4a5470;
+  --border: #e4e0d6;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .go-display-title,
+  .hero-scroll__h1 {
+    font-family: 'Fraunces', Georgia, serif;
+  }
 }
 
 @theme inline {
