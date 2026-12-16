@@ -378,8 +378,15 @@ export function DoctorAndOpdSection() {
             key={doctor.id}
             className="py-14 sm:py-18 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
           >
-            {/* Left Column: Doctor Portrait Photo */}
-            <div className="lg:col-span-4 flex justify-center lg:justify-start">
+            {/* Photo Column (Left for index 0, Right for index 1) */}
+            <div
+              className={cn(
+                'lg:col-span-4 flex justify-center',
+                index % 2 === 1
+                  ? 'lg:order-2 lg:justify-end'
+                  : 'lg:order-1 lg:justify-start'
+              )}
+            >
               <div className="w-full max-w-[360px] overflow-hidden rounded-2xl shadow-[0_20px_50px_-12px_rgba(20,45,107,0.22)] bg-white">
                 {doctor.image ? (
                   <img
@@ -404,8 +411,13 @@ export function DoctorAndOpdSection() {
               </div>
             </div>
 
-            {/* Right Column: Doctor Details, Specialisations, Timings & CTA */}
-            <div className="lg:col-span-8 flex flex-col items-start">
+            {/* Details Column: Specialisations, Timings & CTA */}
+            <div
+              className={cn(
+                'lg:col-span-8 flex flex-col items-start',
+                index % 2 === 1 ? 'lg:order-1' : 'lg:order-2'
+              )}
+            >
               <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#254694]">
                 {doctor.eyebrow}
               </p>
