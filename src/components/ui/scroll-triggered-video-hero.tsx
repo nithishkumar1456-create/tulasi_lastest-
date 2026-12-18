@@ -289,7 +289,7 @@ export default function ScrollTriggeredVideoHero({
 
       {/* Hero Foreground Content */}
       <div className="relative z-30 flex min-h-0 lg:min-h-[calc(100dvh-64px)] w-full items-center py-10 sm:py-16">
-        <div className="w-full px-5 sm:px-8 lg:px-[70px]">
+        <div className="w-full px-5 sm:px-8 lg:px-[58px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             <motion.div
               variants={textContainer}
