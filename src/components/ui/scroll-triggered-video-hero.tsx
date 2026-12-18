@@ -289,7 +289,7 @@ export default function ScrollTriggeredVideoHero({
 
       {/* Hero Foreground Content */}
       <div className="relative z-30 flex min-h-0 lg:min-h-[calc(100dvh-64px)] w-full items-center py-10 sm:py-16">
-        <div className="w-full px-5 sm:px-8 lg:pl-[88px] lg:pr-[58px]">
+        <div className="w-full px-5 sm:px-8 lg:px-[88px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             <motion.div
               variants={textContainer}
@@ -297,7 +297,7 @@ export default function ScrollTriggeredVideoHero({
               animate="visible"
               className="lg:col-span-8 w-full"
             >
-              <div className="overflow-hidden py-1 mb-4 sm:mb-5">
+              <div className="overflow-hidden py-1 mb-5 sm:mb-6">
                 <motion.h1
                   id="hero-main-heading"
                   variants={textReveal}
@@ -369,7 +369,7 @@ export default function ScrollTriggeredVideoHero({
 
               <motion.p
                 variants={fadeIn}
-                className="mt-5 max-w-xl text-xs sm:text-sm text-[#DCE4F8] leading-relaxed"
+                className="mt-6 max-w-xl text-xs sm:text-sm text-[#DCE4F8] leading-relaxed"
               >
                 {HERO_CHAPTER.footerNote}
               </motion.p>
