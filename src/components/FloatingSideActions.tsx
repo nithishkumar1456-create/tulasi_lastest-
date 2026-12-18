@@ -12,10 +12,13 @@ type BreathPhase = {
   scale: number;
 };
 
+const REST_SCALE = 0.76;
+const PEAK_SCALE = 1.18;
+
 const PHASES: BreathPhase[] = [
-  { label: 'Breathe In', seconds: 4, hint: 'Inhale slowly through your nose', scale: 1.12 },
-  { label: 'Hold Gently', seconds: 4, hint: 'Relax your shoulders and jaw', scale: 1.12 },
-  { label: 'Breathe Out', seconds: 6, hint: 'Exhale slowly and unhurriedly', scale: 0.78 },
+  { label: 'Breathe In', seconds: 4, hint: 'Inhale slowly through your nose', scale: PEAK_SCALE },
+  { label: 'Hold Gently', seconds: 4, hint: 'Relax your shoulders and jaw', scale: PEAK_SCALE },
+  { label: 'Breathe Out', seconds: 6, hint: 'Exhale slowly and unhurriedly', scale: REST_SCALE },
 ];
 
 export function FloatingSideActions() {
@@ -23,6 +26,7 @@ export function FloatingSideActions() {
   const [breatheOpen, setBreatheOpen] = useState(false);
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [count, setCount] = useState(PHASES[0].seconds);
+  const [orbScale, setOrbScale] = useState(REST_SCALE);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [appointmentFor, setAppointmentFor] = useState('Myself');
@@ -61,6 +65,15 @@ export function FloatingSideActions() {
     if (!breatheOpen) return;
     setPhaseIdx(0);
     setCount(PHASES[0].seconds);
+    setOrbScale(REST_SCALE);
+
+    // Trigger expansion on next frame so the very first "Breathe In" animates from 0.76 -> 1.18
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        setOrbScale(PHASES[0].scale);
+      });
+    });
 
     let currentPhase = 0;
     let remaining = PHASES[0].seconds;
@@ -71,6 +84,7 @@ export function FloatingSideActions() {
         currentPhase = (currentPhase + 1) % PHASES.length;
         remaining = PHASES[currentPhase].seconds;
         setPhaseIdx(currentPhase);
+        setOrbScale(PHASES[currentPhase].scale);
       }
       setCount(remaining);
     }, 1000);
@@ -81,6 +95,8 @@ export function FloatingSideActions() {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
       window.clearInterval(timer);
       window.removeEventListener('keydown', onKeyDown);
     };
@@ -452,9 +468,14 @@ export function FloatingSideActions() {
             <div className="breathe-modal__stage">
               <div className="breathe-modal__orb-wrap">
                 <div
-                  className="h-40 w-40 rounded-full transition-transform duration-1000 ease-in-out"
+                  className="h-40 w-40 rounded-full"
                   style={{
-                    transform: `scale(${currentPhase.scale})`,
+                    transform: `scale(${orbScale})`,
+                    transition: `transform ${
+                      currentPhase.label === 'Hold Gently'
+                        ? 400
+                        : currentPhase.seconds * 1000
+                    }ms ease-in-out`,
                     background:
                       'radial-gradient(circle at 35% 35%, #FFFFFF 0%, #D4E4FC 48%, #7CA5E8 100%)',
                     boxShadow: '0 16px 40px rgba(28, 60, 140, 0.22)',
