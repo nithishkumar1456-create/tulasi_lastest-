@@ -20,10 +20,7 @@ export function TubelightNavBar({ items, className }: TubelightNavBarProps) {
   return (
     <nav
       aria-label="Primary sections"
-      className={cn(
-        'flex items-center gap-1 bg-white/80 border border-[#E4E0D6] backdrop-blur-lg py-1 px-1 rounded-full shadow-sm',
-        className
-      )}
+      className={cn('flex items-center gap-1', className)}
     >
       {items.map((item) => {
         const Icon = item.icon;
