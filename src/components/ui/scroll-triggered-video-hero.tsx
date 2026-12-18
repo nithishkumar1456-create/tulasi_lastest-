@@ -416,8 +416,8 @@ export function DoctorAndOpdSection() {
             {QUICK_FACTS.map((fact) => (
               <div key={fact.title}>
                 <p
-                  className="text-xl sm:text-[26px] font-medium leading-[1.15] text-[#0F1B3D] tabular-nums"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="text-[22px] sm:text-[26px] font-semibold leading-[1.15] text-[#0F1B3D] tabular-nums"
+                  style={{ fontFamily: "'Fraunces', Georgia, serif" }}
                 >
                   {fact.isFee ? (
                     <>
