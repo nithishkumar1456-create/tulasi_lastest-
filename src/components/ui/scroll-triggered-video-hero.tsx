@@ -289,20 +289,20 @@ export default function ScrollTriggeredVideoHero({
 
       {/* Hero Foreground Content */}
       <div className="relative z-30 flex min-h-0 lg:min-h-[calc(100dvh-64px)] w-full items-center py-10 sm:py-16">
-        <div className="container max-w-[1180px]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+        <div className="w-full px-5 sm:px-8 lg:px-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             <motion.div
               variants={textContainer}
               initial="hidden"
               animate="visible"
-              className="lg:col-span-7 w-full"
+              className="lg:col-span-8 w-full"
             >
               <div className="overflow-hidden py-1 mb-4 sm:mb-5">
                 <motion.h1
                   id="hero-main-heading"
                   variants={textReveal}
-                  className="hero-scroll__h1 text-[1.85rem] sm:text-5xl lg:text-[3.1rem] font-semibold text-white tracking-[-0.02em] leading-[1.12] sm:leading-[1.08] text-balance"
-                  style={{ fontFamily: 'var(--font-heading)' }}
+                  className="hero-scroll__h1 max-w-none text-[1.75rem] sm:text-4xl lg:text-[2.35rem] xl:text-[2.65rem] font-semibold text-white tracking-[-0.02em] leading-[1.15]"
+                  style={{ fontFamily: 'var(--font-heading)', textWrap: 'pretty' }}
                 >
                   {HERO_CHAPTER.subtitle}
                 </motion.h1>
@@ -380,7 +380,7 @@ export default function ScrollTriggeredVideoHero({
               variants={fadeIn}
               initial="hidden"
               animate="visible"
-              className="lg:col-span-5 w-full"
+              className="lg:col-span-4 w-full"
             >
               <div className="w-full aspect-[4/3] overflow-hidden rounded-[20px] border border-white/20 bg-[#E8EEF9] shadow-2xl">
                 <img
