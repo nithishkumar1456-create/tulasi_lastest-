@@ -295,12 +295,15 @@ export function OutpatientAndConcerns() {
       {/* Part B: Concerns We Treat — Clean 8-Box Ice-Blue Grid */}
       <div className="border-t border-[#E4E0D6] bg-[#E8EEF9] py-14 sm:py-16 mt-14 sm:mt-16">
         <div className="container max-w-[1460px]">
-          <div className="max-w-2xl">
+          <div className="w-full">
             <p className="go-eyebrow">Concerns We Treat</p>
-            <h2 className="go-display-title">
+            <h2
+              className="go-display-title lg:whitespace-nowrap"
+              style={{ fontFamily: 'var(--font-heading)' }}
+            >
               Concerns we treat at our best psychiatrist Hospital in Bangalore
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#3E4A6B]">
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#3E4A6B]">
               Each care plan that we look into starts with a basic progress plan — assessment
               leading to therapy, medication, or a mixture of both.
             </p>
