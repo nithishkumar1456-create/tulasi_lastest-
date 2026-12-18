@@ -411,7 +411,7 @@ export function DoctorAndOpdSection() {
     <>
       {/* Quick Facts Strip Below Hero */}
       <section className="bg-white border-b border-[#E4E0D6]" aria-label="OPD quick facts">
-        <div className="container max-w-[1180px] py-6 sm:py-8">
+        <div className="container max-w-[1380px] py-6 sm:py-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
             {QUICK_FACTS.map((fact) => (
               <div key={fact.title}>
@@ -444,7 +444,7 @@ export function DoctorAndOpdSection() {
       {/* Anchor for any OPD timings links */}
       <div id="opd-timings" className="sr-only" aria-hidden="true" />
 
-      <div className="container max-w-[1180px]">
+      <div className="container max-w-[1380px]">
         {/* Section Header */}
         <div className="mb-6 sm:mb-10 max-w-2xl">
           <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1C3C8C]">
