@@ -446,13 +446,13 @@ export function DoctorAndOpdSection() {
 
       <div className="container max-w-[1460px]">
         {/* Section Header */}
-        <div className="mb-6 sm:mb-10 max-w-2xl">
+        <div className="mb-6 sm:mb-10 w-full">
           <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1C3C8C]">
             Your psychiatrists
           </p>
           <h2
             id="doctor-showcase-title"
-            className="mt-2 text-2xl sm:text-4xl font-semibold text-[#0F1B3D] tracking-[-0.02em] leading-[1.15]"
+            className="mt-2 text-2xl sm:text-4xl font-semibold text-[#0F1B3D] tracking-[-0.02em] leading-[1.15] lg:whitespace-nowrap"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
             Two consultant psychiatrists, at the clinic and online
