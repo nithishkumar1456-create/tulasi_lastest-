@@ -7226,19 +7226,19 @@ main#main-content > #faq-root.go-faq--faq3 > * {
 #conditions .concerns-grid__title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.02rem;
-  font-weight: 700;
-  line-height: 1.32;
-  color: #142D6B;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #0F1B3D;
 }
 
 #conditions .concerns-grid__desc {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 0.84375rem;
+  font-size: 0.9375rem;
   font-weight: 400;
-  line-height: 1.58;
-  color: #475569;
+  line-height: 1.6;
+  color: #3E4A6B;
 }
 
 /* Scroll-Triggered Cinematic Hero (#crowd-hero-root) & Next Doctor/OPD Section (#doctor-opd-section) */
