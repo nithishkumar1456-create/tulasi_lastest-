@@ -297,7 +297,7 @@ export default function ScrollTriggeredVideoHero({
               animate="visible"
               className="lg:col-span-8 w-full"
             >
-              <div className="overflow-hidden py-1 mb-7 sm:mb-9">
+              <div className="overflow-hidden py-1 mb-8 sm:mb-10">
                 <motion.h1
                   id="hero-main-heading"
                   variants={textReveal}
@@ -310,7 +310,7 @@ export default function ScrollTriggeredVideoHero({
 
               <motion.div
                 variants={fadeIn}
-                className="max-w-2xl p-6 sm:p-8 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-2xl"
+                className="max-w-2xl p-7 sm:p-9 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-2xl"
               >
                 <p className="hero-scroll__desc text-base sm:text-[17px] text-[#E6EEF9] leading-relaxed">
                   {HERO_CHAPTER.description}
@@ -328,7 +328,7 @@ export default function ScrollTriggeredVideoHero({
 
               <motion.div
                 variants={fadeIn}
-                className="mt-8 sm:mt-9 flex flex-wrap items-center gap-3"
+                className="mt-9 sm:mt-10 flex flex-wrap items-center gap-3"
               >
                 <a
                   href="#callback-form"
