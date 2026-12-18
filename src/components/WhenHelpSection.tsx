@@ -70,13 +70,14 @@ export function WhenHelpSection() {
             const Icon = card.Icon;
 
             return (
-              <article
+              <a
                 key={card.title}
-                tabIndex={0}
+                href="#callback-form"
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onFocus={() => setHoveredIdx(idx)}
                 onBlur={() => setHoveredIdx(null)}
-                className={`relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[22px] p-6 sm:p-7 border transition-all duration-300 cursor-pointer ${
+                style={{ textDecoration: 'none' }}
+                className={`group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[22px] p-6 sm:p-7 border transition-all duration-300 cursor-pointer no-underline ${
                   card.glowBorder
                 } ${card.glowShadow} ${
                   isHovered
@@ -139,7 +140,7 @@ export function WhenHelpSection() {
                     <ArrowRight className="h-3.5 w-3.5" />
                   </div>
                 </div>
-              </article>
+              </a>
             );
           })}
         </div>
