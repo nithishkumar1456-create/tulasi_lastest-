@@ -293,7 +293,10 @@ export function OutpatientAndConcerns() {
       </div>
 
       {/* Part B: Concerns We Treat — Clean 8-Box Ice-Blue Grid */}
-      <div className="border-t border-[#E4E0D6] bg-[#E8EEF9] py-14 sm:py-16 mt-14 sm:mt-16">
+      <div
+        id="concerns-section"
+        className="border-t border-[#E4E0D6] bg-[#E8EEF9] py-14 sm:py-16 mt-14 sm:mt-16"
+      >
         <div className="container max-w-[1460px]">
           <div className="w-full">
             <p className="go-eyebrow">Concerns We Treat</p>

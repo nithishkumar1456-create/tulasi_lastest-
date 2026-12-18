@@ -101,6 +101,7 @@ body.theme-urgent {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 112px;
   -webkit-text-size-adjust: 100%;
 }
 

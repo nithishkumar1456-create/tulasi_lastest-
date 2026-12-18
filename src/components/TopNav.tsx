@@ -4,8 +4,8 @@ import { TubelightNavBar, type TubelightNavItem } from '@/components/ui/tubeligh
 
 const NAV_LINKS = [
   { href: '#doctor-heading', label: 'Dr. Anu Yadav', icon: Stethoscope },
-  { href: '#conditions', label: 'Concerns', icon: HeartPulse },
-  { href: '#opd-timings', label: 'OPD Visit', icon: CalendarCheck },
+  { href: '#concerns-section', label: 'Concerns', icon: HeartPulse },
+  { href: '#conditions', label: 'OPD Visit', icon: CalendarCheck },
   { href: '#faq-root', label: 'FAQ', icon: HelpCircle },
 ];
 
