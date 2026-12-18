@@ -384,10 +384,10 @@ export default function ScrollTriggeredVideoHero({
             >
               <div className="w-full aspect-[4/3] overflow-hidden rounded-[20px] border border-white/20 bg-[#E8EEF9] shadow-2xl">
                 <img
-                  src="./assets/img/facility/clinic-entrance.jpg"
-                  alt="JP Nagar clinic entrance"
+                  src="./assets/img/hero-clinic.webp"
+                  alt="Tulasi Healthcare JP Nagar consultation room"
                   style={{ width: '100%', height: '100%' }}
-                  className="!h-full !w-full object-cover object-[50%_55%] block"
+                  className="!h-full !w-full object-cover object-center block"
                   loading="eager"
                 />
               </div>
