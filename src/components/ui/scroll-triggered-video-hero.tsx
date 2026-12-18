@@ -111,6 +111,7 @@ const DOCTORS: DoctorProfile[] = [
     name: 'Dr. Chaitanya',
     role: 'Consultant Psychiatrist',
     credentials: 'MBBS, MD Psychiatry',
+    image: './assets/img/dr-chaitanya.avif',
     imageAlt: 'Dr. Chaitanya, Consultant Psychiatrist at Tulasi Healthcare Bangalore',
     pills: [
       'Depression and mood',
