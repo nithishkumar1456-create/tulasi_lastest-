@@ -170,7 +170,6 @@ export function OutpatientAndConcerns() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#1C3C8C]">
                 OPD Consultation Steps (4)
               </span>
-              <span className="text-xs text-[#4A5470]">Hover or click a step to view clinic photo</span>
             </div>
 
             <div
