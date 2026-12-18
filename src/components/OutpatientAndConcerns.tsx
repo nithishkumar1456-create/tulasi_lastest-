@@ -146,7 +146,7 @@ export function OutpatientAndConcerns() {
 
   return (
     <section id="conditions" className="go-services bg-[#F6F3EC]" aria-labelledby="outpatient-heading">
-      <div className="container max-w-[1380px]">
+      <div className="container max-w-[1460px]">
         <div className="mb-8 sm:mb-10 max-w-2xl">
           <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1C3C8C]">
             Outpatient Psychiatric Care
@@ -295,7 +295,7 @@ export function OutpatientAndConcerns() {
 
       {/* Part B: Concerns We Treat — Clean 8-Box Ice-Blue Grid */}
       <div className="border-t border-[#E4E0D6] bg-[#E8EEF9] py-14 sm:py-16 mt-14 sm:mt-16">
-        <div className="container max-w-[1380px]">
+        <div className="container max-w-[1460px]">
           <div className="max-w-2xl">
             <p className="go-eyebrow">Concerns We Treat</p>
             <h2 className="go-display-title">

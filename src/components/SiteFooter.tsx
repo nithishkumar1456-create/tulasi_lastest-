@@ -9,7 +9,7 @@ export function SiteFooter() {
       style={{ backgroundColor: '#0F1B3D', color: '#FFFFFF' }}
       role="contentinfo"
     >
-      <div className="mx-auto max-w-[1380px] px-5 py-4 md:px-8">
+      <div className="mx-auto max-w-[1460px] px-5 py-4 md:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <img
