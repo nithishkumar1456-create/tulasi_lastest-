@@ -147,7 +147,7 @@ export function OutpatientAndConcerns() {
   return (
     <section id="conditions" className="go-services bg-[#F6F3EC]" aria-labelledby="outpatient-heading">
       <div className="container max-w-[1460px]">
-        <div className="mb-8 sm:mb-10 max-w-2xl">
+        <div className="mb-8 sm:mb-10 w-full">
           <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1C3C8C]">
             Outpatient Psychiatric Care
           </p>
@@ -158,7 +158,7 @@ export function OutpatientAndConcerns() {
           >
             Your OPD visit — what to expect?
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#3E4A6B] leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-[#3E4A6B] leading-relaxed lg:whitespace-nowrap">
             Four structured consultation steps. Click any step to view the corresponding clinic space on the right.
           </p>
         </div>
