@@ -33,7 +33,7 @@ export function TubelightNavBar({ items, className }: TubelightNavBarProps) {
             onClick={() => setActiveTab(item.name)}
             style={{ textDecoration: 'none' }}
             className={cn(
-              'relative cursor-pointer text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-1.5 rounded-full transition-colors whitespace-nowrap no-underline',
+              'relative cursor-pointer text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-full transition-colors whitespace-nowrap no-underline',
               isActive
                 ? 'text-[#1C3C8C]'
                 : 'text-[#0F1B3D]/80 hover:text-[#1C3C8C]'

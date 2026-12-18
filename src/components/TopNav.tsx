@@ -43,7 +43,7 @@ export function TopNav() {
       <div className="px-3 sm:px-6 pt-3 pb-1 pointer-events-none">
         <div
           id="topbar-nav-root"
-          className="pointer-events-auto mx-auto max-w-[1040px] flex items-center justify-between gap-3 rounded-full border border-[#E4E0D6] bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 shadow-[0_8px_30px_rgba(15,27,61,0.09)]"
+          className="pointer-events-auto mx-auto max-w-[1260px] flex items-center justify-between gap-4 rounded-full border border-[#E4E0D6] bg-white/95 backdrop-blur-md px-4 sm:px-6 py-2.5 shadow-[0_8px_30px_rgba(15,27,61,0.09)]"
         >
           <a href="#top" className="flex items-center gap-2.5 shrink-0 pl-1" style={{ textDecoration: 'none' }}>
             <img
@@ -68,7 +68,7 @@ export function TopNav() {
             <a
               href="#callback-form"
               style={{ textDecoration: 'none' }}
-              className="hidden sm:inline-flex items-center justify-center rounded-full border border-[#C9D3EE] bg-white px-5 py-2 text-xs sm:text-sm font-semibold text-[#0F1B3D] transition-colors hover:bg-[#E8EEF9] hover:border-[#1C3C8C]"
+              className="hidden sm:inline-flex items-center justify-center rounded-full border border-[#C9D3EE] bg-white px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#0F1B3D] transition-colors hover:bg-[#E8EEF9] hover:border-[#1C3C8C]"
             >
               Book Consultation
             </a>
